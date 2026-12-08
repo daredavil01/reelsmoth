@@ -1,0 +1,47 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "carousel-video",
+  "title": "100 cold emails",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Thread",
+      "text": "What 100 cold emails taught me",
+      "accent": [
+        "100"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Short beats clever. Three lines got twice the replies.",
+      "accent": [
+        "Short"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Ask one question. Two questions got half the answers.",
+      "accent": [
+        "one"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Send Tuesday morning. Friday emails died.",
+      "accent": [
+        "Tuesday"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Read the full thread.",
+      "url": "@reelsmith"
+    }
+  ]
+}

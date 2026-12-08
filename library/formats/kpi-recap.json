@@ -1,0 +1,55 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "kpi-recap",
+  "title": "Our year in numbers",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "poster",
+      "kicker": "Our 2026",
+      "figure": "12k",
+      "lines": [
+        "videos made",
+        "with one approval each"
+      ]
+    },
+    {
+      "type": "kpis",
+      "items": [
+        {
+          "value": "34",
+          "label": "formats"
+        },
+        {
+          "value": "8",
+          "label": "export presets"
+        },
+        {
+          "value": "-14",
+          "label": "LUFS, every time"
+        },
+        {
+          "value": "1",
+          "label": "approval stop"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Thank you for every video you made.",
+      "accent": [
+        "Thank"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Here's to 2027.",
+      "url": "@reelsmith"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "compound-calc",
+  "title": "$200 a month from 25",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "What if",
+      "text": "You invested $200 a month at 25?",
+      "accent": [
+        "$200"
+      ]
+    },
+    {
+      "type": "kpis",
+      "title": "The inputs",
+      "items": [
+        {
+          "value": "$200",
+          "label": "every month"
+        },
+        {
+          "value": "7%",
+          "label": "average return"
+        },
+        {
+          "value": "40 yrs",
+          "label": "until 65"
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "title": "Portfolio value",
+      "prefix": "$",
+      "unit": "k",
+      "points": [
+        {
+          "x": "25",
+          "y": 0
+        },
+        {
+          "x": "35",
+          "y": 35
+        },
+        {
+          "x": "45",
+          "y": 104
+        },
+        {
+          "x": "55",
+          "y": 243
+        },
+        {
+          "x": "65",
+          "y": 525
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "value": 525000,
+      "prefix": "$",
+      "label": "from $96,000 paid in"
+    },
+    {
+      "type": "cta",
+      "line": "Start this month.",
+      "url": "@reelsmith"
+    }
+  ]
+}

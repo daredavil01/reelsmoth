@@ -1,0 +1,36 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "quiz-guess",
+  "title": "Coffee quiz",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "quiz",
+      "question": "Which country drinks the most coffee per person?",
+      "options": [
+        "Italy",
+        "Finland",
+        "Brazil",
+        "USA"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "text",
+      "text": "Finns drink about 12 kg a year, more than double Italy.",
+      "accent": [
+        "12"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Did you get it?",
+      "url": "@reelsmith"
+    }
+  ]
+}

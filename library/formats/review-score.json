@@ -1,0 +1,33 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "review-score",
+  "title": "4.9 out of 5",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "stat",
+      "value": 4.9,
+      "decimals": 1,
+      "suffix": "/5",
+      "label": "from 1,200 reviews"
+    },
+    {
+      "type": "quote",
+      "text": "I made a week of Shorts on my phone during one train ride.",
+      "by": "Maya, creator",
+      "accent": [
+        "phone"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Read more reviews.",
+      "url": "reelsmith.dev"
+    }
+  ]
+}

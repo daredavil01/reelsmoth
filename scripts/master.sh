@@ -8,6 +8,8 @@
 #   --h264    lighter master: H.264 CRF 12, x264 slow -> master.mp4
 #   --scale=2 render a 1080p comp at 4K (YouTube, HiDPI web)
 #   --draft   540p review draft (scale 0.5, CRF 28, JPEG frames) -> draft.mp4
+# REMOTION_ENTRY=<bundle dir> renders from a prebuilt bundle (scripts/reel.ts
+# caches one), skipping the webpack step.
 source "$(dirname "$0")/lib.sh"
 
 [[ $# -ge 2 ]] || die "usage: scripts/master.sh <CompId> <slug> [--alpha|--h264|--draft] [--scale=N]"
@@ -43,5 +45,6 @@ esac
 if [[ "$mode" != draft ]]; then rm -f "$OUT/master.mov" "$OUT/master.mp4"; fi
 
 echo "Rendering $COMP -> ${file#"$ROOT"/} ($mode${scale:+, $scale})"
-npx remotion render "$COMP" "$file" "${flags[@]}" --log=error "${extra[@]}"
+entry=(); [[ -n "${REMOTION_ENTRY:-}" ]] && entry=("$REMOTION_ENTRY")
+npx remotion render "${entry[@]}" "$COMP" "$file" "${flags[@]}" --log=error "${extra[@]}"
 echo "Done: ${file#"$ROOT"/} ($(size_mb "$file") MB)"

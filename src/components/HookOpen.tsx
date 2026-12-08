@@ -13,7 +13,8 @@ export const HookOpen: React.FC<{
   /** Seconds of the reveal already done at frame 0. 0.9 reads fully. */
   preroll?: number;
   fontSize?: number;
-}> = ({claim, accentWords = [], kicker, preroll = 0.9, fontSize = BRAND.type.displayPx}) => {
+  kickerSize?: number;
+}> = ({claim, accentWords = [], kicker, preroll = 0.9, fontSize = BRAND.type.displayPx, kickerSize = BRAND.type.labelPx}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const punch = prog(frame, 0, 1.2 * fps, EASE.enter);
@@ -24,7 +25,7 @@ export const HookOpen: React.FC<{
         <div
           style={{
             fontFamily: BRAND.fonts.mono,
-            fontSize: BRAND.type.labelPx,
+            fontSize: kickerSize,
             letterSpacing: BRAND.type.labelTracking,
             textTransform: 'uppercase',
             color: BRAND.colors.accent,

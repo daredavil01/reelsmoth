@@ -1,0 +1,57 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "timeline-history",
+  "title": "Tallest buildings over time",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "sources": [
+    "https://www.ctbuh.org"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Skyscrapers",
+      "text": "The tallest building, every era",
+      "accent": [
+        "tallest"
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "Height records",
+      "events": [
+        {
+          "when": "1889",
+          "what": "Eiffel Tower, 300 m"
+        },
+        {
+          "when": "1931",
+          "what": "Empire State, 381 m"
+        },
+        {
+          "when": "1998",
+          "what": "Petronas Towers, 452 m"
+        },
+        {
+          "when": "2010",
+          "what": "Burj Khalifa, 828 m"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "value": 828,
+      "suffix": " m",
+      "label": "Burj Khalifa: still the record"
+    },
+    {
+      "type": "cta",
+      "line": "Which one have you seen?",
+      "url": "@reelsmith"
+    }
+  ]
+}

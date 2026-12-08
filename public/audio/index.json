@@ -1,0 +1,19 @@
+{
+  "$comment": "Audio library index for the express lane (src/reel/spec.ts). Peaks from scripts/measure-peak.py, drops from scripts/find-drop.py. Licences: public/audio/LICENCES.md. Add a row here when you add a file.",
+  "defaultMusic": "pulse-bed",
+  "music": {
+    "pulse-bed": {"src": "audio/music/pulse-bed.wav", "dropAt": 8.0, "length": 24.0, "bpm": 120, "key": "A minor", "mood": ["tech", "minimal", "upbeat"], "licence": "CC0 (own work, scripts/sfx.py)"}
+  },
+  "sfx": {
+    "whoosh": {"src": "audio/sfx/whoosh.wav", "peak": 0.182},
+    "pop": {"src": "audio/sfx/pop.wav", "peak": 0.007},
+    "pop-high": {"src": "audio/sfx/pop-high.wav", "peak": 0.007},
+    "click": {"src": "audio/sfx/click.wav", "peak": 0.003},
+    "tick": {"src": "audio/sfx/tick.wav", "peak": 0.003},
+    "key-0": {"src": "audio/sfx/key-0.wav", "peak": 0.003},
+    "riser": {"src": "audio/sfx/riser.wav", "peak": 1.992},
+    "impact": {"src": "audio/sfx/impact.wav", "peak": 0.043},
+    "chime": {"src": "audio/sfx/chime.wav", "peak": 0.013},
+    "pad": {"src": "audio/sfx/pad.wav", "peak": 0}
+  }
+}

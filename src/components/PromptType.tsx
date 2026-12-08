@@ -17,7 +17,10 @@ export const PromptType: React.FC<{
   /** Characters already typed at frame 0 (for a thumbnail that reads). */
   pretyped?: number;
   width?: number;
-}> = ({prompt, children, delay = 0.2, pause = 0.35, pretyped = 0, width = 1200}) => {
+  /** Prompt text size; the field and button scale with it. */
+  fontSize?: number;
+}> = ({prompt, children, delay = 0.2, pause = 0.35, pretyped = 0, width = 1200, fontSize = BRAND.type.bodyPx}) => {
+  const k = fontSize / BRAND.type.bodyPx;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -33,14 +36,14 @@ export const PromptType: React.FC<{
   const sent = prog(frame, submitAt * fps, (submitAt + 0.3) * fps, EASE.exit);
 
   return (
-    <div style={{width, display: 'flex', flexDirection: 'column', gap: 40}}>
+    <div style={{width, display: 'flex', flexDirection: 'column', gap: 40 * k}}>
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 24,
-          padding: '28px 28px 28px 40px',
-          borderRadius: 28,
+          gap: 24 * k,
+          padding: `${28 * k}px ${28 * k}px ${28 * k}px ${40 * k}px`,
+          borderRadius: 28 * k,
           backgroundColor: BRAND.colors.surface,
           border: `2px solid ${pressed ? BRAND.colors.accent : BRAND.colors.line}`,
         }}
@@ -49,7 +52,7 @@ export const PromptType: React.FC<{
           style={{
             flex: 1,
             fontFamily: BRAND.fonts.mono,
-            fontSize: BRAND.type.bodyPx,
+            fontSize,
             color: BRAND.colors.text,
             whiteSpace: 'pre-wrap',
             opacity: 1 - 0.5 * sent,
@@ -60,9 +63,9 @@ export const PromptType: React.FC<{
         </div>
         <div
           style={{
-            width: 72,
-            height: 72,
-            borderRadius: 36,
+            width: 72 * k,
+            height: 72 * k,
+            borderRadius: 36 * k,
             flexShrink: 0,
             backgroundColor: typedChars === prompt.length ? BRAND.colors.accent : BRAND.colors.line,
             transform: `scale(${pressed ? 1 - 0.15 * Math.sin(Math.PI * Math.min(1, press)) : 1})`,
@@ -72,14 +75,14 @@ export const PromptType: React.FC<{
             color: BRAND.colors.bg,
             fontFamily: BRAND.fonts.body,
             fontWeight: 800,
-            fontSize: BRAND.type.bodyPx,
+            fontSize,
           }}
         >
           ↑
         </div>
       </div>
       {children ? (
-        <div style={{opacity: result, transform: `translateY(${(1 - result) * 40}px)`}}>{children}</div>
+        <div style={{opacity: result, transform: `translateY(${(1 - result) * 40 * k}px)`}}>{children}</div>
       ) : null}
     </div>
   );

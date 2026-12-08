@@ -1,0 +1,65 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "mini-case-study",
+  "title": "How a streak lifted retention",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "poster",
+      "kicker": "Case study",
+      "figure": "+38%",
+      "lines": [
+        "Retention after",
+        "one small change"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "A habit app lost most users in week two.",
+      "accent": [
+        "week"
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What they changed",
+      "style": "numbered",
+      "items": [
+        "Added a daily streak",
+        "Reminder at the user's own time",
+        "A freeze day for missed streaks"
+      ]
+    },
+    {
+      "type": "kpis",
+      "title": "90 days later",
+      "items": [
+        {
+          "value": "+38%",
+          "label": "week-4 retention"
+        },
+        {
+          "value": "2.1x",
+          "label": "sessions per user"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Make it easy to come back, not hard to leave.",
+      "accent": [
+        "easy"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "More teardowns weekly.",
+      "url": "@reelsmith"
+    }
+  ]
+}

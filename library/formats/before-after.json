@@ -1,0 +1,56 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "before-after",
+  "title": "Dashboard before and after",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Dashboard redesign",
+      "text": "Same data. 3x faster to read.",
+      "accent": [
+        "3x"
+      ]
+    },
+    {
+      "type": "compare",
+      "variant": "before-after",
+      "left": {
+        "label": "Before",
+        "items": [
+          "14 charts on one page",
+          "6 colours",
+          "No clear headline"
+        ]
+      },
+      "right": {
+        "label": "After",
+        "items": [
+          "4 charts, one per question",
+          "1 accent colour",
+          "The answer up top"
+        ]
+      }
+    },
+    {
+      "type": "list",
+      "title": "What changed",
+      "style": "numbered",
+      "items": [
+        "Cut every chart nobody asked about",
+        "One colour that means something",
+        "Lead with the answer"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Steal the checklist.",
+      "url": "@reelsmith"
+    }
+  ]
+}

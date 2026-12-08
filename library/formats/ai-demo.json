@@ -1,0 +1,36 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "ai-demo",
+  "title": "AI video demo",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Claude",
+      "text": "Ask for a video, not a script",
+      "accent": [
+        "video,"
+      ]
+    },
+    {
+      "type": "prompt",
+      "prompt": "Make a 20 s Short about compound interest",
+      "result": "Picked format stat-reveal. 5 scenes, 18.4 s. Contact sheet ready."
+    },
+    {
+      "type": "prompt",
+      "prompt": "Go",
+      "result": "Shipped shorts.mp4 (4.1 MB) and whatsapp.mp4 (2.3 MB). All checks pass."
+    },
+    {
+      "type": "cta",
+      "line": "Make your first one.",
+      "url": "@reelsmith"
+    }
+  ]
+}

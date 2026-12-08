@@ -1,0 +1,57 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "tip-list",
+  "title": "4 spreadsheet shortcuts",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Spreadsheets",
+      "text": "4 shortcuts that save an hour a week",
+      "accent": [
+        "hour"
+      ]
+    },
+    {
+      "type": "item",
+      "title": "Ctrl + T",
+      "body": "Turns any range into a table with filters"
+    },
+    {
+      "type": "item",
+      "title": "Ctrl + ;",
+      "body": "Types today's date, no formula"
+    },
+    {
+      "type": "item",
+      "title": "Alt + =",
+      "body": "Sums the column above in one press"
+    },
+    {
+      "type": "item",
+      "title": "Ctrl + Shift + L",
+      "body": "Toggles filters on any header row"
+    },
+    {
+      "type": "list",
+      "title": "Save this",
+      "style": "check",
+      "items": [
+        "Ctrl + T: table",
+        "Ctrl + ;: date",
+        "Alt + =: sum",
+        "Ctrl + Shift + L: filter"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Save it for Monday.",
+      "url": "@reelsmith"
+    }
+  ]
+}

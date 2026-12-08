@@ -1,0 +1,60 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "cost-breakdown",
+  "title": "A latte, split up",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Where it goes",
+      "text": "Your $6 latte, split up",
+      "accent": [
+        "$6"
+      ]
+    },
+    {
+      "type": "breakdown",
+      "title": "Of every $6",
+      "prefix": "$",
+      "parts": [
+        {
+          "label": "Rent and staff",
+          "value": 2.6
+        },
+        {
+          "label": "Milk and cup",
+          "value": 0.9
+        },
+        {
+          "label": "Coffee beans",
+          "value": 0.4
+        },
+        {
+          "label": "Taxes and fees",
+          "value": 0.8
+        },
+        {
+          "label": "Profit",
+          "value": 1.3
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "The coffee itself is about 7% of the price.",
+      "accent": [
+        "7%"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "What should I break down?",
+      "url": "@reelsmith"
+    }
+  ]
+}

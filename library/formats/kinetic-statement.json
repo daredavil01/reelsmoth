@@ -1,0 +1,46 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "kinetic-statement",
+  "title": "Finished is a feature",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "text",
+      "text": "Nobody needs another tool.",
+      "accent": [
+        "another"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "They need one that finishes the job.",
+      "accent": [
+        "finishes"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Not a draft. Not a demo. The file you ship.",
+      "accent": [
+        "ship."
+      ]
+    },
+    {
+      "type": "title",
+      "text": "Finished is a feature.",
+      "accent": [
+        "Finished"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Build things that finish.",
+      "url": "@reelsmith"
+    }
+  ]
+}

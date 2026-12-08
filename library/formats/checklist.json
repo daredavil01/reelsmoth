@@ -1,0 +1,37 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "checklist",
+  "title": "Pre-launch SEO checklist",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Before you launch",
+      "text": "The 5-point SEO checklist",
+      "accent": [
+        "5-point"
+      ]
+    },
+    {
+      "type": "list",
+      "style": "check",
+      "items": [
+        "One H1 per page",
+        "Title under 60 characters",
+        "Meta description that sells",
+        "Alt text on every image",
+        "Fast on mobile"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Save before launch day.",
+      "url": "@reelsmith"
+    }
+  ]
+}

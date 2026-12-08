@@ -1,0 +1,1341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "reelsmith/reel.schema.json",
+  "title": "Reelsmith reel",
+  "description": "Generated from src/reel/blocks.json (v1) by scripts/reel-docs.ts. Do not edit. The validator (reel check) is stricter: it also checks accent words, quiz answers, durations per destination and sources.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "description": "format id from library/formats.json (reel formats)",
+      "type": "string"
+    },
+    "destinations": {
+      "description": "presets/render.json ids; aspects for other destinations are rendered from the same scenes",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 14,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "hook",
+                "description": "Scene 1 of every social video. The claim or number, readable on frame 0. No logo."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "text": {
+                "description": "the claim, <= 9 words; max 56 chars",
+                "type": "string",
+                "maxLength": 56
+              },
+              "accent": {
+                "description": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]; max 2 chars",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 2
+                  }
+                ]
+              },
+              "kicker": {
+                "description": "small label above, e.g. the topic; max 28 chars",
+                "type": "string",
+                "maxLength": 28
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "additionalProperties": false,
+            "title": "hook"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "title",
+                "description": "A section header or a calm opener: kicker, title, one sub line."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "text": {
+                "description": "max 48 chars",
+                "type": "string",
+                "maxLength": 48
+              },
+              "kicker": {
+                "description": "max 28 chars",
+                "type": "string",
+                "maxLength": 28
+              },
+              "sub": {
+                "description": "max 90 chars",
+                "type": "string",
+                "maxLength": 90
+              },
+              "accent": {
+                "description": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]; max 2 chars",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 2
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "additionalProperties": false,
+            "title": "title"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "text",
+                "description": "One statement, tip or line of narration, words rising in."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "text": {
+                "description": "max 110 chars",
+                "type": "string",
+                "maxLength": 110
+              },
+              "accent": {
+                "description": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]; max 2 chars",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 2
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "additionalProperties": false,
+            "title": "text"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "stat",
+                "description": "One number the viewer must remember: counts up and lands."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "value": {
+                "description": ">= 0",
+                "type": "number"
+              },
+              "from": {
+                "default": 0,
+                "type": "number"
+              },
+              "prefix": {
+                "description": "max 3 chars",
+                "type": "string",
+                "maxLength": 3
+              },
+              "suffix": {
+                "description": "max 4 chars",
+                "type": "string",
+                "maxLength": 4
+              },
+              "decimals": {
+                "default": 0,
+                "type": "integer"
+              },
+              "label": {
+                "description": "what the number means; max 64 chars",
+                "type": "string",
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "type",
+              "value",
+              "label"
+            ],
+            "additionalProperties": false,
+            "title": "stat"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "item",
+                "description": "One entry of a listicle or countdown: big number, title, one line."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "n": {
+                "description": "number shown; default: position among item scenes (counts down if the format says so); max 3 chars",
+                "type": "string",
+                "maxLength": 3
+              },
+              "title": {
+                "description": "max 40 chars",
+                "type": "string",
+                "maxLength": 40
+              },
+              "body": {
+                "description": "max 96 chars",
+                "type": "string",
+                "maxLength": 96
+              }
+            },
+            "required": [
+              "type",
+              "title"
+            ],
+            "additionalProperties": false,
+            "title": "item"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "list",
+                "description": "Steps, checklists, bullet points: rows arrive one by one."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 40 chars",
+                "type": "string",
+                "maxLength": 40
+              },
+              "items": {
+                "description": "each item max 44 chars",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 44
+                },
+                "minItems": 2,
+                "maxItems": 6
+              },
+              "style": {
+                "default": "numbered",
+                "enum": [
+                  "numbered",
+                  "check",
+                  "bullet"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false,
+            "title": "list"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "compare",
+                "description": "X vs Y, before/after, myth vs fact, do vs don't: two panels side by side (stacked on portrait)."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "variant": {
+                "default": "vs",
+                "enum": [
+                  "vs",
+                  "before-after",
+                  "myth-fact",
+                  "do-dont"
+                ]
+              },
+              "left": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "description": "max 20 chars",
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "items": {
+                    "description": "each item max 40 chars",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "minItems": 1,
+                    "maxItems": 4
+                  }
+                },
+                "required": [
+                  "label",
+                  "items"
+                ],
+                "additionalProperties": false
+              },
+              "right": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "description": "max 20 chars",
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "items": {
+                    "description": "each item max 40 chars",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "minItems": 1,
+                    "maxItems": 4
+                  }
+                },
+                "required": [
+                  "label",
+                  "items"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "type",
+              "left",
+              "right"
+            ],
+            "additionalProperties": false,
+            "title": "compare"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "quote",
+                "description": "A line worth quoting, with attribution. Exact words only."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "text": {
+                "description": "max 140 chars",
+                "type": "string",
+                "maxLength": 140
+              },
+              "by": {
+                "description": "max 48 chars",
+                "type": "string",
+                "maxLength": 48
+              },
+              "accent": {
+                "description": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]; max 2 chars",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 2
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "text",
+              "by"
+            ],
+            "additionalProperties": false,
+            "title": "quote"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "bars",
+                "description": "A ranking or comparison of 2-6 values at one moment: bars grow, the leader takes the accent."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 44 chars",
+                "type": "string",
+                "maxLength": 44
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "description": "max 18 chars",
+                      "type": "string",
+                      "maxLength": 18
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 6
+              },
+              "unit": {
+                "description": "suffix after each value, e.g. %, k, h; max 6 chars",
+                "type": "string",
+                "maxLength": 6
+              },
+              "prefix": {
+                "description": "max 2 chars",
+                "type": "string",
+                "maxLength": 2
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false,
+            "title": "bars"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "race",
+                "description": "A ranking that changes over time (years, rounds): a bar chart race."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 44 chars",
+                "type": "string",
+                "maxLength": 44
+              },
+              "steps": {
+                "description": "labels per snapshot, e.g. years; each item max 8 chars",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 8
+                },
+                "minItems": 2,
+                "maxItems": 12
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "description": "max 14 chars",
+                      "type": "string",
+                      "maxLength": 14
+                    },
+                    "values": {
+                      "description": "one value per step",
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "values"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 6
+              },
+              "stepSec": {
+                "default": 1,
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "steps",
+              "series"
+            ],
+            "additionalProperties": false,
+            "title": "race"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "timeline",
+                "description": "History, roadmaps, how something evolved: dated events along a line."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 40 chars",
+                "type": "string",
+                "maxLength": 40
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "when": {
+                      "description": "max 10 chars",
+                      "type": "string",
+                      "maxLength": 10
+                    },
+                    "what": {
+                      "description": "max 44 chars",
+                      "type": "string",
+                      "maxLength": 44
+                    }
+                  },
+                  "required": [
+                    "when",
+                    "what"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "type",
+              "events"
+            ],
+            "additionalProperties": false,
+            "title": "timeline"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "prompt",
+                "description": "AI and product demos: a prompt is typed, sent, and the answer appears."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "prompt": {
+                "description": "max 90 chars",
+                "type": "string",
+                "maxLength": 90
+              },
+              "result": {
+                "description": "max 120 chars",
+                "type": "string",
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "type",
+              "prompt",
+              "result"
+            ],
+            "additionalProperties": false,
+            "title": "prompt"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "screen",
+                "description": "A real screenshot (product, site, app) rising out of a perspective tilt."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "src": {
+                "description": "image path under public/, e.g. shots/home.png, or an https URL",
+                "type": "string"
+              },
+              "caption": {
+                "description": "max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "ratio": {
+                "description": "screen width / height: 1.6 desktop, 0.46 phone",
+                "default": 1.6,
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "src"
+            ],
+            "additionalProperties": false,
+            "title": "screen"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "quiz",
+                "description": "Guess / quiz: a question, options, a 3-2-1 countdown, the answer lights up."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "question": {
+                "description": "max 70 chars",
+                "type": "string",
+                "maxLength": 70
+              },
+              "options": {
+                "description": "each item max 28 chars",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 28
+                },
+                "minItems": 2,
+                "maxItems": 4
+              },
+              "answer": {
+                "description": "index of the right option, from 0",
+                "type": "integer"
+              },
+              "countdown": {
+                "default": 3,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "type",
+              "question",
+              "options",
+              "answer"
+            ],
+            "additionalProperties": false,
+            "title": "quiz"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "poster",
+                "description": "Editorial opener for data stories and essays: one huge figure, a short headline."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "figure": {
+                "description": "e.g. 73%, 4x, $9; max 6 chars",
+                "type": "string",
+                "maxLength": 6
+              },
+              "lines": {
+                "description": "each item max 28 chars",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 28
+                },
+                "minItems": 1,
+                "maxItems": 3
+              },
+              "kicker": {
+                "description": "max 28 chars",
+                "type": "string",
+                "maxLength": 28
+              }
+            },
+            "required": [
+              "type",
+              "figure",
+              "lines"
+            ],
+            "additionalProperties": false,
+            "title": "poster"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "kpis",
+                "description": "2-4 numbers at a glance: a results dashboard, a spec sheet, a recap."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 40 chars",
+                "type": "string",
+                "maxLength": 40
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "description": "already formatted, e.g. 3.2x, $40k; max 7 chars",
+                      "type": "string",
+                      "maxLength": 7
+                    },
+                    "label": {
+                      "description": "max 24 chars",
+                      "type": "string",
+                      "maxLength": 24
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false,
+            "title": "kpis"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "breakdown",
+                "description": "Where a total goes: a stacked bar fills part by part (cost, paycheck, price, time)."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 44 chars",
+                "type": "string",
+                "maxLength": 44
+              },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "description": "max 26 chars",
+                      "type": "string",
+                      "maxLength": 26
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 6
+              },
+              "prefix": {
+                "description": "max 2 chars",
+                "type": "string",
+                "maxLength": 2
+              },
+              "unit": {
+                "description": "max 6 chars",
+                "type": "string",
+                "maxLength": 6
+              }
+            },
+            "required": [
+              "type",
+              "parts"
+            ],
+            "additionalProperties": false,
+            "title": "breakdown"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "chart",
+                "description": "One line over time that draws itself, ending on an annotated value (one-chart, growth, prices)."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 44 chars",
+                "type": "string",
+                "maxLength": 44
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "description": "max 8 chars",
+                      "type": "string",
+                      "maxLength": 8
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 3,
+                "maxItems": 40
+              },
+              "prefix": {
+                "description": "max 2 chars",
+                "type": "string",
+                "maxLength": 2
+              },
+              "unit": {
+                "description": "max 6 chars",
+                "type": "string",
+                "maxLength": 6
+              },
+              "note": {
+                "description": "the takeaway under the chart; max 70 chars",
+                "type": "string",
+                "maxLength": 70
+              }
+            },
+            "required": [
+              "type",
+              "points"
+            ],
+            "additionalProperties": false,
+            "title": "chart"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "tiers",
+                "description": "Tier list: S/A/B/C rows, items drop into place, top tier in the accent."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 40 chars",
+                "type": "string",
+                "maxLength": 40
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tier": {
+                      "description": "max 2 chars",
+                      "type": "string",
+                      "maxLength": 2
+                    },
+                    "items": {
+                      "description": "each item max 14 chars",
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 14
+                      },
+                      "minItems": 1,
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "tier",
+                    "items"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "type",
+              "rows"
+            ],
+            "additionalProperties": false,
+            "title": "tiers"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "flow",
+                "description": "How something works as 2-5 steps joined by arrows (system diagrams, pipelines, processes)."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "title": {
+                "description": "max 40 chars",
+                "type": "string",
+                "maxLength": 40
+              },
+              "nodes": {
+                "description": "each item max 30 chars",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30
+                },
+                "minItems": 2,
+                "maxItems": 5
+              },
+              "focus": {
+                "description": "index of the node to highlight (the bottleneck, the key step)",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "type",
+              "nodes"
+            ],
+            "additionalProperties": false,
+            "title": "flow"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "cta",
+                "description": "Last scene: one line and the URL or handle, held >= 2.5 s."
+              },
+              "id": {
+                "description": "beat id (kebab-case); default: the block type, -2, -3 for repeats",
+                "type": "string"
+              },
+              "hero": {
+                "description": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene",
+                "type": "boolean"
+              },
+              "seconds": {
+                "description": "override the computed duration",
+                "type": "number"
+              },
+              "source": {
+                "description": "small footnote under the scene, e.g. a source; max 60 chars",
+                "type": "string",
+                "maxLength": 60
+              },
+              "line": {
+                "description": "max 40 chars",
+                "type": "string",
+                "maxLength": 40
+              },
+              "url": {
+                "description": "max 32 chars",
+                "type": "string",
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "type",
+              "line",
+              "url"
+            ],
+            "additionalProperties": false,
+            "title": "cta"
+          }
+        ]
+      }
+    },
+    "title": {
+      "description": "working title, for the README and planner; max 80 chars",
+      "type": "string",
+      "maxLength": 80
+    },
+    "aspect": {
+      "default": "9:16",
+      "enum": [
+        "9:16",
+        "16:9",
+        "1:1",
+        "4:5"
+      ]
+    },
+    "fps": {
+      "default": 30,
+      "type": "integer"
+    },
+    "idea": {
+      "description": "idea id from `reel ideas`, for provenance",
+      "type": "string"
+    },
+    "music": {
+      "description": "auto | none | a track id from public/audio/index.json",
+      "default": "auto",
+      "type": "string"
+    },
+    "sfx": {
+      "default": true,
+      "type": "boolean"
+    },
+    "exampleData": {
+      "description": "true when numbers are illustrative: data scenes then say Example data",
+      "default": false,
+      "type": "boolean"
+    },
+    "sources": {
+      "description": "URLs or citations for every claim",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "product-launch",
+  "title": "Reelsmith launch",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Launching today",
+      "text": "Post in. Finished video out.",
+      "accent": [
+        "video"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Making one video took a whole afternoon.",
+      "accent": [
+        "afternoon."
+      ]
+    },
+    {
+      "type": "prompt",
+      "prompt": "Turn this post into a 30 s Short",
+      "result": "Done: shorts.mp4, whatsapp.mp4 and a contact sheet to review."
+    },
+    {
+      "type": "list",
+      "title": "What you get",
+      "style": "check",
+      "items": [
+        "30+ tested formats",
+        "Every aspect from one file",
+        "Loudness and checks built in"
+      ]
+    },
+    {
+      "type": "kpis",
+      "items": [
+        {
+          "value": "1",
+          "label": "approval stop"
+        },
+        {
+          "value": "8",
+          "label": "export presets"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Try it free.",
+      "url": "reelsmith.dev"
+    }
+  ],
+  "sources": [
+    "presets/render.json (export presets)",
+    "library/formats.json (format count)"
+  ]
+}

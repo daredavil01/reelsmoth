@@ -1,0 +1,55 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "myth-vs-fact",
+  "title": "The 10,000 steps myth",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Myth or fact",
+      "text": "\"You need 10,000 steps a day\"",
+      "accent": [
+        "10,000"
+      ]
+    },
+    {
+      "type": "compare",
+      "variant": "myth-fact",
+      "left": {
+        "label": "Myth",
+        "items": [
+          "10,000 is a medical target"
+        ]
+      },
+      "right": {
+        "label": "Fact",
+        "items": [
+          "It began as a 1960s pedometer ad",
+          "Benefits level off near 7,500"
+        ]
+      }
+    },
+    {
+      "type": "stat",
+      "value": 7500,
+      "label": "steps a day where the benefit curve flattens"
+    },
+    {
+      "type": "text",
+      "text": "Walk more than yesterday. That is the real target.",
+      "accent": [
+        "yesterday"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Share with a step counter.",
+      "url": "@reelsmith"
+    }
+  ]
+}

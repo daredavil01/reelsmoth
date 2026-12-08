@@ -1,0 +1,38 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "pov-scenario",
+  "title": "POV: AI plans your week",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "POV",
+      "text": "You asked AI to plan your week",
+      "accent": [
+        "week"
+      ]
+    },
+    {
+      "type": "prompt",
+      "prompt": "Plan my week: gym 3x, deep work mornings, no meetings Friday",
+      "result": "Mon-Thu 9-12 deep work. Gym Mon, Wed, Fri 7am. Friday: zero meetings."
+    },
+    {
+      "type": "text",
+      "text": "Then you actually followed it.",
+      "accent": [
+        "followed"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Try the prompt.",
+      "url": "@reelsmith"
+    }
+  ]
+}

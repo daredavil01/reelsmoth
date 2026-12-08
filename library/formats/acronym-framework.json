@@ -1,0 +1,56 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "acronym-framework",
+  "title": "SMART goals",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Goal setting",
+      "text": "SMART goals in 20 seconds",
+      "accent": [
+        "SMART"
+      ]
+    },
+    {
+      "type": "item",
+      "n": "S",
+      "title": "Specific",
+      "body": "Name exactly what changes"
+    },
+    {
+      "type": "item",
+      "n": "M",
+      "title": "Measurable",
+      "body": "A number you can check"
+    },
+    {
+      "type": "item",
+      "n": "A",
+      "title": "Achievable",
+      "body": "A stretch, not a fantasy"
+    },
+    {
+      "type": "item",
+      "n": "R",
+      "title": "Relevant",
+      "body": "Tied to what matters now"
+    },
+    {
+      "type": "item",
+      "n": "T",
+      "title": "Time-bound",
+      "body": "A date on the calendar"
+    },
+    {
+      "type": "cta",
+      "line": "Write one today.",
+      "url": "@reelsmith"
+    }
+  ]
+}

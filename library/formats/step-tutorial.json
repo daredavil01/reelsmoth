@@ -1,0 +1,46 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "step-tutorial",
+  "title": "50/30/20 budget",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Budgeting",
+      "text": "The 50/30/20 budget in 4 steps",
+      "accent": [
+        "50/30/20"
+      ]
+    },
+    {
+      "type": "item",
+      "title": "Take your after-tax pay",
+      "body": "Use the amount that actually lands"
+    },
+    {
+      "type": "item",
+      "title": "50% to needs",
+      "body": "Rent, bills, groceries, transport"
+    },
+    {
+      "type": "item",
+      "title": "30% to wants",
+      "body": "Eating out, trips, hobbies"
+    },
+    {
+      "type": "item",
+      "title": "20% to the future",
+      "body": "Savings first, then debt"
+    },
+    {
+      "type": "cta",
+      "line": "Try it this payday.",
+      "url": "@reelsmith"
+    }
+  ]
+}

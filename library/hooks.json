@@ -1,0 +1,375 @@
+{
+  "$schema": "./schemas/hooks.schema.json",
+  "$comment": "Hook collection (headless CMS). Slots in {braces}: an idea uses a hook only when its angle supplies every slot; data slots stay as blanks to fill with a sourced number.",
+  "dataSlots": [
+    "n",
+    "pct",
+    "price",
+    "year",
+    "time",
+    "big",
+    "small"
+  ],
+  "hooks": [
+    {
+      "id": "shock-stat",
+      "template": "{pct}% of {audience} don't know this about {topic}",
+      "example": "62% of renters don't know this about deposits",
+      "formats": [
+        "stat-reveal",
+        "one-chart",
+        "myth-vs-fact"
+      ],
+      "note": "Specific numbers stop the scroll when they are sourced."
+    },
+    {
+      "id": "count-up",
+      "template": "{topic}, in one number: {big}",
+      "example": "A daily latte, in one number: $378,000",
+      "formats": [
+        "stat-reveal",
+        "cost-breakdown",
+        "compound-calc",
+        "kpi-recap",
+        "review-score"
+      ]
+    },
+    {
+      "id": "contrarian",
+      "template": "Everyone gets {topic} backwards",
+      "example": "Everyone gets budgeting backwards",
+      "formats": [
+        "myth-vs-fact",
+        "kinetic-statement",
+        "x-vs-y",
+        "tier-list",
+        "tip-list",
+        "mistake-fix",
+        "one-chart",
+        "stat-reveal",
+        "quote-card"
+      ],
+      "note": "Contrarian openers rank below show-the-result openers in vendor data; use with evidence."
+    },
+    {
+      "id": "myth-stamp",
+      "template": "\"{belief}\"? Myth.",
+      "example": "\"Carbs make you fat\"? Myth.",
+      "formats": [
+        "myth-vs-fact"
+      ]
+    },
+    {
+      "id": "curiosity-gap",
+      "template": "Nobody tells you this about {topic}",
+      "example": "Nobody tells you this about credit scores",
+      "formats": [
+        "how-it-works",
+        "mini-case-study",
+        "stat-reveal",
+        "definition",
+        "system-diagram",
+        "before-after",
+        "top-n-countdown",
+        "cost-breakdown",
+        "news-recap",
+        "x-vs-y",
+        "myth-vs-fact",
+        "timeline-history",
+        "product-launch",
+        "teaser-countdown",
+        "carousel-video",
+        "tip-list",
+        "checklist",
+        "quick-hack",
+        "step-tutorial",
+        "one-chart",
+        "data-race"
+      ],
+      "note": "Pay off the gap early or viewers leave."
+    },
+    {
+      "id": "why-question",
+      "template": "Why {question}?",
+      "example": "Why do planes fly at 35,000 ft?",
+      "formats": [
+        "how-it-works",
+        "system-diagram",
+        "definition"
+      ]
+    },
+    {
+      "id": "direct-promise",
+      "template": "{outcome} in {time}",
+      "example": "Pivot tables in 30 seconds",
+      "formats": [
+        "step-tutorial",
+        "quick-hack",
+        "before-after",
+        "product-launch",
+        "ai-demo"
+      ]
+    },
+    {
+      "id": "numbered",
+      "template": "{n} {thing} that actually work",
+      "example": "5 budgeting apps that actually work",
+      "formats": [
+        "tip-list",
+        "top-n-countdown",
+        "carousel-video",
+        "checklist",
+        "mistake-fix",
+        "news-recap"
+      ],
+      "note": "Most common viral hook shape; not the top performer on its own."
+    },
+    {
+      "id": "number-one-tease",
+      "template": "{n} {thing}, ranked. #1 is not what you think.",
+      "example": "5 cities ranked. #1 is not what you think.",
+      "formats": [
+        "top-n-countdown",
+        "tier-list"
+      ]
+    },
+    {
+      "id": "stop-imperative",
+      "template": "Stop {action}",
+      "example": "Stop using pie charts",
+      "formats": [
+        "mistake-fix",
+        "quick-hack",
+        "tip-list",
+        "checklist",
+        "myth-vs-fact"
+      ]
+    },
+    {
+      "id": "before-you",
+      "template": "Before you {before}, watch this",
+      "example": "Before you sign a lease, watch this",
+      "formats": [
+        "checklist",
+        "tip-list",
+        "mistake-fix",
+        "step-tutorial",
+        "cost-breakdown"
+      ]
+    },
+    {
+      "id": "identity-callout",
+      "template": "For {audience}: {topic} in {time}",
+      "example": "For freelancers: taxes in 30 seconds",
+      "formats": [
+        "tip-list",
+        "checklist",
+        "step-tutorial",
+        "mistake-fix",
+        "quick-hack",
+        "compound-calc"
+      ]
+    },
+    {
+      "id": "versus",
+      "template": "{a} vs {b}: which wins?",
+      "example": "Rent vs buy: which wins?",
+      "formats": [
+        "x-vs-y",
+        "this-or-that",
+        "tier-list"
+      ]
+    },
+    {
+      "id": "guess",
+      "template": "Guess: {question}?",
+      "example": "Guess: which country drinks the most coffee?",
+      "formats": [
+        "quiz-guess",
+        "this-or-that"
+      ]
+    },
+    {
+      "id": "result-first",
+      "template": "{topic}, done right",
+      "example": "Pricing pages, done right",
+      "formats": [
+        "before-after",
+        "step-tutorial",
+        "mini-case-study"
+      ],
+      "note": "Show-the-result openers led a 2026 vendor study of 34,635 TikTok clips."
+    },
+    {
+      "id": "mid-action",
+      "template": "Watch {topic} change since {year}",
+      "example": "Watch the top 10 economies change since 1960",
+      "formats": [
+        "data-race",
+        "timeline-history",
+        "one-chart"
+      ]
+    },
+    {
+      "id": "price-tag",
+      "template": "{item} costs {price}. Here's why.",
+      "example": "A $7 latte costs $7. Here's why.",
+      "formats": [
+        "cost-breakdown"
+      ]
+    },
+    {
+      "id": "time-machine",
+      "template": "In {year}, {topic} looked very different",
+      "example": "In 1980, house prices looked very different",
+      "formats": [
+        "timeline-history",
+        "one-chart",
+        "data-race",
+        "stat-reveal",
+        "compound-calc",
+        "kpi-recap"
+      ]
+    },
+    {
+      "id": "pov",
+      "template": "POV: {pov}",
+      "example": "POV: your first invoice clears",
+      "formats": [
+        "pov-scenario",
+        "ai-demo"
+      ]
+    },
+    {
+      "id": "mistakes",
+      "template": "{n} {topic} mistakes {audience} make",
+      "example": "3 pitch-deck mistakes founders make",
+      "formats": [
+        "mistake-fix",
+        "tip-list"
+      ]
+    },
+    {
+      "id": "breaking",
+      "template": "{product} just changed {topic}. What it means:",
+      "example": "Apple just changed app pricing. What it means:",
+      "formats": [
+        "news-recap",
+        "feature-drop"
+      ]
+    },
+    {
+      "id": "define-fast",
+      "template": "{term}, explained in {time}",
+      "example": "Inflation, explained in 15 seconds",
+      "formats": [
+        "definition",
+        "how-it-works",
+        "acronym-framework",
+        "step-tutorial"
+      ]
+    },
+    {
+      "id": "what-if",
+      "template": "What if you {whatif}?",
+      "example": "What if you invested $1k in 2010?",
+      "formats": [
+        "compound-calc",
+        "stat-reveal"
+      ]
+    },
+    {
+      "id": "ranked-all",
+      "template": "Every {thing}, ranked",
+      "example": "Every note app, ranked",
+      "formats": [
+        "tier-list",
+        "top-n-countdown"
+      ]
+    },
+    {
+      "id": "relief",
+      "template": "You don't need {thing} to {outcome}",
+      "example": "You don't need a budget app to save money",
+      "formats": [
+        "tip-list",
+        "quick-hack"
+      ]
+    },
+    {
+      "id": "social-proof",
+      "template": "The {topic} framework top teams use",
+      "example": "The goal-setting framework top teams use",
+      "formats": [
+        "acronym-framework",
+        "quote-card",
+        "mini-case-study",
+        "kpi-recap",
+        "review-score"
+      ]
+    },
+    {
+      "id": "watch-it-grow",
+      "template": "Watch {topic} go from {small} to {big}",
+      "example": "Watch $100 go from $100 to $7,600",
+      "formats": [
+        "data-race",
+        "compound-calc",
+        "stat-reveal",
+        "one-chart"
+      ]
+    },
+    {
+      "id": "only-few",
+      "template": "Only {pct}% get this {topic} question right",
+      "example": "Only 12% get this geography question right",
+      "formats": [
+        "quiz-guess"
+      ]
+    },
+    {
+      "id": "fill-blank",
+      "template": "{topic} is ____.",
+      "example": "Productivity is ____.",
+      "formats": [
+        "kinetic-statement",
+        "quote-card",
+        "carousel-video",
+        "definition",
+        "myth-vs-fact"
+      ]
+    },
+    {
+      "id": "new-drop",
+      "template": "New in {product}: {topic}",
+      "example": "New in Notion: offline mode",
+      "formats": [
+        "feature-drop",
+        "product-launch",
+        "teaser-countdown",
+        "ai-demo"
+      ]
+    },
+    {
+      "id": "checklist-promise",
+      "template": "The {topic} checklist I wish I had",
+      "example": "The launch checklist I wish I had",
+      "formats": [
+        "checklist"
+      ]
+    },
+    {
+      "id": "cost-of-not",
+      "template": "What ignoring {topic} really costs you",
+      "example": "What ignoring inflation really costs you",
+      "formats": [
+        "stat-reveal",
+        "cost-breakdown",
+        "compound-calc",
+        "mistake-fix",
+        "checklist",
+        "one-chart"
+      ]
+    }
+  ]
+}

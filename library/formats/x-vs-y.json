@@ -1,0 +1,69 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "x-vs-y",
+  "title": "Rent vs buy over 10 years",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "10 years",
+      "text": "Rent vs buy: which builds more wealth?",
+      "accent": [
+        "wealth"
+      ]
+    },
+    {
+      "type": "compare",
+      "variant": "vs",
+      "left": {
+        "label": "Rent",
+        "items": [
+          "Invest the difference",
+          "No repairs",
+          "Easy to move"
+        ]
+      },
+      "right": {
+        "label": "Buy",
+        "items": [
+          "Build equity",
+          "Fixed payment",
+          "Forced saving"
+        ]
+      }
+    },
+    {
+      "type": "bars",
+      "title": "Net worth after 10 years",
+      "prefix": "$",
+      "unit": "k",
+      "items": [
+        {
+          "label": "Rent + invest",
+          "value": 212
+        },
+        {
+          "label": "Buy",
+          "value": 184
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Renting wins only if you invest every dollar you save.",
+      "accent": [
+        "only"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Rent or buy? Comment.",
+      "url": "@reelsmith"
+    }
+  ]
+}

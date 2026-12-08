@@ -1,0 +1,39 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "quick-hack",
+  "title": "Chart in one key",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Excel",
+      "text": "Stop building charts by hand",
+      "accent": [
+        "Stop"
+      ]
+    },
+    {
+      "type": "item",
+      "n": "F11",
+      "title": "Select the table, press F11",
+      "body": "A chart appears on its own sheet instantly"
+    },
+    {
+      "type": "text",
+      "text": "One key. Zero menus.",
+      "accent": [
+        "One"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Follow for one hack a day.",
+      "url": "@reelsmith"
+    }
+  ]
+}

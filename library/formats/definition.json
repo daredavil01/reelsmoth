@@ -1,0 +1,38 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "definition",
+  "title": "ETF explained",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Explained in 15 s",
+      "text": "ETF",
+      "sub": "Exchange-traded fund"
+    },
+    {
+      "type": "text",
+      "text": "A basket of many stocks you buy in one go, like a single share.",
+      "accent": [
+        "basket"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Buy one S&P 500 ETF and you own a slice of 500 companies.",
+      "accent": [
+        "500"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Next term?",
+      "url": "@reelsmith"
+    }
+  ]
+}

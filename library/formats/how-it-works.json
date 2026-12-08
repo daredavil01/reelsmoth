@@ -1,0 +1,54 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "how-it-works",
+  "title": "How a card tap works",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Payments",
+      "text": "What happens when you tap your card?",
+      "accent": [
+        "tap"
+      ]
+    },
+    {
+      "type": "flow",
+      "title": "In about 2 seconds",
+      "nodes": [
+        "Card",
+        "Terminal",
+        "Card network",
+        "Your bank"
+      ],
+      "focus": 3
+    },
+    {
+      "type": "list",
+      "title": "Your bank checks",
+      "style": "check",
+      "items": [
+        "The card is real",
+        "You have the money",
+        "It doesn't look like fraud"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Approved, and the answer travels back the same way.",
+      "accent": [
+        "Approved,"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "What should I explain next?",
+      "url": "@reelsmith"
+    }
+  ]
+}

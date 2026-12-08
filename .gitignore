@@ -15,3 +15,13 @@ videos/*/contact-sheet.png
 ffmpeg2pass-*
 .DS_Store
 __pycache__/
+
+# Express lane (reel CLI): renders and per-render props stay local.
+videos/**/master.*
+videos/**/draft.*
+videos/**/exports/
+videos/*/sheet*.png
+videos/*/.props-*.json
+site/public/previews/
+site/dist/
+dist/

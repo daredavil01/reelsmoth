@@ -1,0 +1,54 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "system-diagram",
+  "title": "What happens when you type a URL",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Under the hood",
+      "text": "What happens when you type a URL?",
+      "accent": [
+        "URL?"
+      ]
+    },
+    {
+      "type": "flow",
+      "nodes": [
+        "Browser",
+        "DNS lookup",
+        "TCP + TLS",
+        "Server",
+        "Render"
+      ],
+      "focus": 1
+    },
+    {
+      "type": "text",
+      "text": "The slow part is usually DNS and the first connection.",
+      "accent": [
+        "DNS"
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Make it faster",
+      "style": "check",
+      "items": [
+        "Preconnect to key hosts",
+        "Use a CDN",
+        "Cache DNS lookups"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Next: what a CDN does.",
+      "url": "@reelsmith"
+    }
+  ]
+}

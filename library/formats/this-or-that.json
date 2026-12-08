@@ -1,0 +1,59 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "this-or-that",
+  "title": "Remote or office",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "This or that",
+      "text": "Remote or office?",
+      "accent": [
+        "Remote"
+      ]
+    },
+    {
+      "type": "compare",
+      "variant": "vs",
+      "left": {
+        "label": "Remote",
+        "items": [
+          "No commute",
+          "Deep focus"
+        ]
+      },
+      "right": {
+        "label": "Office",
+        "items": [
+          "Faster answers",
+          "Clear boundaries"
+        ]
+      }
+    },
+    {
+      "type": "bars",
+      "title": "Our followers said",
+      "unit": "%",
+      "items": [
+        {
+          "label": "Remote",
+          "value": 64
+        },
+        {
+          "label": "Office",
+          "value": 36
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Vote in the comments.",
+      "url": "@reelsmith"
+    }
+  ]
+}

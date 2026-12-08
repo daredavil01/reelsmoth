@@ -1,0 +1,60 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "mistake-fix",
+  "title": "3 chart mistakes",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Charts",
+      "text": "3 chart mistakes everyone makes",
+      "accent": [
+        "3"
+      ]
+    },
+    {
+      "type": "compare",
+      "variant": "do-dont",
+      "left": {
+        "label": "Don't",
+        "items": [
+          "Pie charts with 9 slices",
+          "Rainbow colours"
+        ]
+      },
+      "right": {
+        "label": "Do",
+        "items": [
+          "A sorted bar chart",
+          "One colour for the point"
+        ]
+      }
+    },
+    {
+      "type": "compare",
+      "variant": "do-dont",
+      "left": {
+        "label": "Don't",
+        "items": [
+          "A legend far from the data"
+        ]
+      },
+      "right": {
+        "label": "Do",
+        "items": [
+          "Label the lines directly"
+        ]
+      }
+    },
+    {
+      "type": "cta",
+      "line": "Fix one chart today.",
+      "url": "@reelsmith"
+    }
+  ]
+}

@@ -1,0 +1,1098 @@
+{
+  "$comment": "Single source of truth for express-lane scenes. Read by src/reel (TypeScript engine and validator), scripts/reel.ts (CLI) and the claude.ai planner skill (Python). Run `npm run reel:docs` after editing to regenerate src/reel/reel.schema.json and docs/reel-blocks.md. Field types: string, number, integer, boolean, enum, words (a string or string[]), string[], number[], object, object[]. `max` is characters for strings, items for arrays. Timing: seconds = max(min, enter + readingHold(words in `read`) + perItem * len(items field) + perChar * chars + fixed).",
+  "version": 1,
+  "aspects": {
+    "9:16": {
+      "width": 1080,
+      "height": 1920,
+      "label": "Shorts, Reels, TikTok, Status"
+    },
+    "16:9": {
+      "width": 1920,
+      "height": 1080,
+      "label": "YouTube, web, LinkedIn, X"
+    },
+    "1:1": {
+      "width": 1080,
+      "height": 1080,
+      "label": "Feed posts, LinkedIn, X"
+    },
+    "4:5": {
+      "width": 1080,
+      "height": 1350,
+      "label": "Instagram and LinkedIn feed"
+    }
+  },
+  "destinations": {
+    "shorts": {
+      "aspects": [
+        "9:16"
+      ],
+      "maxSeconds": 180
+    },
+    "youtube": {
+      "aspects": [
+        "16:9"
+      ]
+    },
+    "whatsapp": {
+      "aspects": [
+        "9:16",
+        "16:9",
+        "1:1",
+        "4:5"
+      ],
+      "maxSeconds": 180
+    },
+    "whatsapp-api": {
+      "aspects": [
+        "9:16",
+        "16:9",
+        "1:1",
+        "4:5"
+      ]
+    },
+    "linkedin": {
+      "aspects": [
+        "16:9",
+        "1:1",
+        "4:5",
+        "9:16"
+      ],
+      "minSeconds": 3,
+      "maxSeconds": 600
+    },
+    "x": {
+      "aspects": [
+        "16:9",
+        "1:1",
+        "9:16"
+      ],
+      "maxSeconds": 1200
+    },
+    "web": {
+      "aspects": [
+        "16:9",
+        "1:1",
+        "9:16",
+        "4:5"
+      ]
+    },
+    "web-loop": {
+      "aspects": [
+        "16:9",
+        "1:1",
+        "9:16",
+        "4:5"
+      ]
+    }
+  },
+  "reel": {
+    "fields": {
+      "format": {
+        "type": "string",
+        "required": true,
+        "hint": "format id from library/formats.json (reel formats)"
+      },
+      "title": {
+        "type": "string",
+        "max": 80,
+        "hint": "working title, for the README and planner"
+      },
+      "aspect": {
+        "type": "enum",
+        "values": [
+          "9:16",
+          "16:9",
+          "1:1",
+          "4:5"
+        ],
+        "default": "9:16"
+      },
+      "destinations": {
+        "type": "string[]",
+        "hint": "presets/render.json ids; aspects for other destinations are rendered from the same scenes"
+      },
+      "fps": {
+        "type": "integer",
+        "default": 30
+      },
+      "idea": {
+        "type": "string",
+        "hint": "idea id from `reel ideas`, for provenance"
+      },
+      "music": {
+        "type": "string",
+        "default": "auto",
+        "hint": "auto | none | a track id from public/audio/index.json"
+      },
+      "sfx": {
+        "type": "boolean",
+        "default": true
+      },
+      "exampleData": {
+        "type": "boolean",
+        "default": false,
+        "hint": "true when numbers are illustrative: data scenes then say Example data"
+      },
+      "sources": {
+        "type": "string[]",
+        "hint": "URLs or citations for every claim"
+      },
+      "scenes": {
+        "type": "object[]",
+        "required": true,
+        "min": 2,
+        "max": 14
+      }
+    }
+  },
+  "common": {
+    "id": {
+      "type": "string",
+      "hint": "beat id (kebab-case); default: the block type, -2, -3 for repeats"
+    },
+    "hero": {
+      "type": "boolean",
+      "hint": "the one hero moment: music drop + impact. Default: first stat/poster/race/quiz, else the second scene"
+    },
+    "seconds": {
+      "type": "number",
+      "hint": "override the computed duration"
+    },
+    "source": {
+      "type": "string",
+      "max": 60,
+      "hint": "small footnote under the scene, e.g. a source"
+    }
+  },
+  "blocks": {
+    "hook": {
+      "use": "Scene 1 of every social video. The claim or number, readable on frame 0. No logo.",
+      "fields": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "max": 56,
+          "hint": "the claim, <= 9 words"
+        },
+        "accent": {
+          "type": "words",
+          "max": 2,
+          "hint": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]"
+        },
+        "kicker": {
+          "type": "string",
+          "max": 28,
+          "hint": "small label above, e.g. the topic"
+        }
+      },
+      "timing": {
+        "enter": 0.4,
+        "read": [
+          "text",
+          "kicker"
+        ],
+        "min": 2.0
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.25,
+          "gain": 0.1
+        }
+      ]
+    },
+    "title": {
+      "use": "A section header or a calm opener: kicker, title, one sub line.",
+      "fields": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "max": 48
+        },
+        "kicker": {
+          "type": "string",
+          "max": 28
+        },
+        "sub": {
+          "type": "string",
+          "max": 90
+        },
+        "accent": {
+          "type": "words",
+          "max": 2,
+          "hint": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]"
+        }
+      },
+      "timing": {
+        "enter": 0.6,
+        "read": [
+          "text",
+          "sub"
+        ],
+        "min": 2.0
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.2,
+          "gain": 0.1
+        }
+      ]
+    },
+    "text": {
+      "use": "One statement, tip or line of narration, words rising in.",
+      "fields": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "max": 110
+        },
+        "accent": {
+          "type": "words",
+          "max": 2,
+          "hint": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]"
+        }
+      },
+      "timing": {
+        "enter": 0.6,
+        "read": [
+          "text"
+        ],
+        "min": 1.8
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.2,
+          "gain": 0.08
+        }
+      ]
+    },
+    "stat": {
+      "use": "One number the viewer must remember: counts up and lands.",
+      "fields": {
+        "value": {
+          "type": "number",
+          "required": true,
+          "hint": ">= 0"
+        },
+        "from": {
+          "type": "number",
+          "default": 0
+        },
+        "prefix": {
+          "type": "string",
+          "max": 3
+        },
+        "suffix": {
+          "type": "string",
+          "max": 4
+        },
+        "decimals": {
+          "type": "integer",
+          "default": 0
+        },
+        "label": {
+          "type": "string",
+          "required": true,
+          "max": 64,
+          "hint": "what the number means"
+        }
+      },
+      "timing": {
+        "enter": 0.4,
+        "read": [
+          "label"
+        ],
+        "fixed": 1.6,
+        "min": 2.6
+      },
+      "sfx": [
+        {
+          "src": "tick",
+          "offset": 0.1,
+          "gain": 0.06
+        }
+      ]
+    },
+    "item": {
+      "use": "One entry of a listicle or countdown: big number, title, one line.",
+      "fields": {
+        "n": {
+          "type": "string",
+          "max": 3,
+          "hint": "number shown; default: position among item scenes (counts down if the format says so)"
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "max": 40
+        },
+        "body": {
+          "type": "string",
+          "max": 96
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "body"
+        ],
+        "min": 2.2
+      },
+      "sfx": [
+        {
+          "src": "pop",
+          "offset": 0.08,
+          "gain": 0.14
+        }
+      ]
+    },
+    "list": {
+      "use": "Steps, checklists, bullet points: rows arrive one by one.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 40
+        },
+        "items": {
+          "type": "string[]",
+          "required": true,
+          "min": 2,
+          "max": 6,
+          "itemMax": 44
+        },
+        "style": {
+          "type": "enum",
+          "values": [
+            "numbered",
+            "check",
+            "bullet"
+          ],
+          "default": "numbered"
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "items"
+        ],
+        "perItem": 0.22,
+        "min": 2.8
+      },
+      "sfx": [
+        {
+          "src": "tick",
+          "each": "items",
+          "offset": 0.45,
+          "step": 0.22,
+          "gain": 0.08
+        }
+      ]
+    },
+    "compare": {
+      "use": "X vs Y, before/after, myth vs fact, do vs don't: two panels side by side (stacked on portrait).",
+      "fields": {
+        "variant": {
+          "type": "enum",
+          "values": [
+            "vs",
+            "before-after",
+            "myth-fact",
+            "do-dont"
+          ],
+          "default": "vs"
+        },
+        "left": {
+          "type": "object",
+          "required": true,
+          "fields": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "max": 20
+            },
+            "items": {
+              "type": "string[]",
+              "required": true,
+              "min": 1,
+              "max": 4,
+              "itemMax": 40
+            }
+          }
+        },
+        "right": {
+          "type": "object",
+          "required": true,
+          "fields": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "max": 20
+            },
+            "items": {
+              "type": "string[]",
+              "required": true,
+              "min": 1,
+              "max": 4,
+              "itemMax": 40
+            }
+          }
+        }
+      },
+      "timing": {
+        "enter": 0.6,
+        "read": [
+          "left.items",
+          "right.items"
+        ],
+        "perItem": 0.12,
+        "items": [
+          "left.items",
+          "right.items"
+        ],
+        "min": 3.0
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.15,
+          "gain": 0.1
+        },
+        {
+          "src": "pop",
+          "offset": 0.7,
+          "gain": 0.12
+        }
+      ]
+    },
+    "quote": {
+      "use": "A line worth quoting, with attribution. Exact words only.",
+      "fields": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "max": 140
+        },
+        "by": {
+          "type": "string",
+          "required": true,
+          "max": 48
+        },
+        "accent": {
+          "type": "words",
+          "max": 2,
+          "hint": "word(s) of the text to colour: \"word\" or [\"word\", \"word\"]"
+        }
+      },
+      "timing": {
+        "enter": 0.6,
+        "read": [
+          "text",
+          "by"
+        ],
+        "min": 2.6
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.2,
+          "gain": 0.08
+        }
+      ]
+    },
+    "bars": {
+      "use": "A ranking or comparison of 2-6 values at one moment: bars grow, the leader takes the accent.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 44
+        },
+        "items": {
+          "type": "object[]",
+          "required": true,
+          "min": 2,
+          "max": 6,
+          "fields": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "max": 18
+            },
+            "value": {
+              "type": "number",
+              "required": true
+            }
+          }
+        },
+        "unit": {
+          "type": "string",
+          "max": 6,
+          "hint": "suffix after each value, e.g. %, k, h"
+        },
+        "prefix": {
+          "type": "string",
+          "max": 2
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "items.label"
+        ],
+        "perItem": 0.15,
+        "fixed": 1.0,
+        "min": 3.0
+      },
+      "sfx": [
+        {
+          "src": "tick",
+          "each": "items",
+          "offset": 0.5,
+          "step": 0.15,
+          "gain": 0.07
+        }
+      ]
+    },
+    "race": {
+      "use": "A ranking that changes over time (years, rounds): a bar chart race.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 44
+        },
+        "steps": {
+          "type": "string[]",
+          "required": true,
+          "min": 2,
+          "max": 12,
+          "itemMax": 8,
+          "hint": "labels per snapshot, e.g. years"
+        },
+        "series": {
+          "type": "object[]",
+          "required": true,
+          "min": 2,
+          "max": 6,
+          "fields": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "max": 14
+            },
+            "values": {
+              "type": "number[]",
+              "required": true,
+              "hint": "one value per step"
+            }
+          }
+        },
+        "stepSec": {
+          "type": "number",
+          "default": 1.0
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title"
+        ],
+        "perStep": 1.0,
+        "fixed": 1.2,
+        "min": 4.0
+      },
+      "sfx": [
+        {
+          "src": "tick",
+          "each": "steps",
+          "offset": 0.5,
+          "step": 1.0,
+          "gain": 0.06
+        }
+      ]
+    },
+    "timeline": {
+      "use": "History, roadmaps, how something evolved: dated events along a line.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 40
+        },
+        "events": {
+          "type": "object[]",
+          "required": true,
+          "min": 2,
+          "max": 5,
+          "fields": {
+            "when": {
+              "type": "string",
+              "required": true,
+              "max": 10
+            },
+            "what": {
+              "type": "string",
+              "required": true,
+              "max": 44
+            }
+          }
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "events.what"
+        ],
+        "perItem": 0.35,
+        "min": 3.0
+      },
+      "sfx": [
+        {
+          "src": "pop",
+          "each": "events",
+          "offset": 0.55,
+          "step": 0.35,
+          "gain": 0.1
+        }
+      ]
+    },
+    "prompt": {
+      "use": "AI and product demos: a prompt is typed, sent, and the answer appears.",
+      "fields": {
+        "prompt": {
+          "type": "string",
+          "required": true,
+          "max": 90
+        },
+        "result": {
+          "type": "string",
+          "required": true,
+          "max": 120
+        }
+      },
+      "timing": {
+        "enter": 0.3,
+        "read": [
+          "result"
+        ],
+        "perChar": 0.035,
+        "chars": "prompt",
+        "fixed": 0.9,
+        "min": 3.0
+      },
+      "sfx": [
+        {
+          "src": "click",
+          "at": "submit",
+          "gain": 0.15
+        }
+      ]
+    },
+    "screen": {
+      "use": "A real screenshot (product, site, app) rising out of a perspective tilt.",
+      "fields": {
+        "src": {
+          "type": "string",
+          "required": true,
+          "hint": "image path under public/, e.g. shots/home.png, or an https URL"
+        },
+        "caption": {
+          "type": "string",
+          "max": 60
+        },
+        "ratio": {
+          "type": "number",
+          "default": 1.6,
+          "hint": "screen width / height: 1.6 desktop, 0.46 phone"
+        }
+      },
+      "timing": {
+        "enter": 1.2,
+        "read": [
+          "caption"
+        ],
+        "min": 3.0
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.4,
+          "gain": 0.12
+        }
+      ]
+    },
+    "quiz": {
+      "use": "Guess / quiz: a question, options, a 3-2-1 countdown, the answer lights up.",
+      "fields": {
+        "question": {
+          "type": "string",
+          "required": true,
+          "max": 70
+        },
+        "options": {
+          "type": "string[]",
+          "required": true,
+          "min": 2,
+          "max": 4,
+          "itemMax": 28
+        },
+        "answer": {
+          "type": "integer",
+          "required": true,
+          "hint": "index of the right option, from 0"
+        },
+        "countdown": {
+          "type": "integer",
+          "default": 3
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "question",
+          "options"
+        ],
+        "fixed": 1.6,
+        "countdown": "countdown",
+        "min": 5.0
+      },
+      "sfx": [
+        {
+          "src": "tick",
+          "at": "countdown",
+          "gain": 0.1
+        },
+        {
+          "src": "chime",
+          "at": "reveal",
+          "gain": 0.16
+        }
+      ]
+    },
+    "poster": {
+      "use": "Editorial opener for data stories and essays: one huge figure, a short headline.",
+      "fields": {
+        "figure": {
+          "type": "string",
+          "required": true,
+          "max": 6,
+          "hint": "e.g. 73%, 4x, $9"
+        },
+        "lines": {
+          "type": "string[]",
+          "required": true,
+          "min": 1,
+          "max": 3,
+          "itemMax": 28
+        },
+        "kicker": {
+          "type": "string",
+          "max": 28
+        }
+      },
+      "timing": {
+        "enter": 0.6,
+        "read": [
+          "lines",
+          "kicker"
+        ],
+        "min": 2.6
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.15,
+          "gain": 0.1
+        }
+      ]
+    },
+    "kpis": {
+      "use": "2-4 numbers at a glance: a results dashboard, a spec sheet, a recap.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 40
+        },
+        "items": {
+          "type": "object[]",
+          "required": true,
+          "min": 2,
+          "max": 4,
+          "fields": {
+            "value": {
+              "type": "string",
+              "required": true,
+              "max": 7,
+              "hint": "already formatted, e.g. 3.2x, $40k"
+            },
+            "label": {
+              "type": "string",
+              "required": true,
+              "max": 24
+            }
+          }
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "items.label"
+        ],
+        "perItem": 0.2,
+        "min": 3.0
+      },
+      "sfx": [
+        {
+          "src": "pop",
+          "each": "items",
+          "offset": 0.4,
+          "step": 0.2,
+          "gain": 0.12
+        }
+      ]
+    },
+    "breakdown": {
+      "use": "Where a total goes: a stacked bar fills part by part (cost, paycheck, price, time).",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 44
+        },
+        "parts": {
+          "type": "object[]",
+          "required": true,
+          "min": 2,
+          "max": 6,
+          "fields": {
+            "label": {
+              "type": "string",
+              "required": true,
+              "max": 26
+            },
+            "value": {
+              "type": "number",
+              "required": true
+            }
+          }
+        },
+        "prefix": {
+          "type": "string",
+          "max": 2
+        },
+        "unit": {
+          "type": "string",
+          "max": 6
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "parts.label"
+        ],
+        "perItem": 0.3,
+        "items": [
+          "parts"
+        ],
+        "fixed": 0.4,
+        "min": 3.2
+      },
+      "sfx": [
+        {
+          "src": "tick",
+          "each": "parts",
+          "offset": 0.4,
+          "step": 0.3,
+          "gain": 0.08
+        }
+      ]
+    },
+    "chart": {
+      "use": "One line over time that draws itself, ending on an annotated value (one-chart, growth, prices).",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 44
+        },
+        "points": {
+          "type": "object[]",
+          "required": true,
+          "min": 3,
+          "max": 40,
+          "fields": {
+            "x": {
+              "type": "string",
+              "required": true,
+              "max": 8
+            },
+            "y": {
+              "type": "number",
+              "required": true
+            }
+          }
+        },
+        "prefix": {
+          "type": "string",
+          "max": 2
+        },
+        "unit": {
+          "type": "string",
+          "max": 6
+        },
+        "note": {
+          "type": "string",
+          "max": 70,
+          "hint": "the takeaway under the chart"
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "note"
+        ],
+        "fixed": 2.2,
+        "min": 4.0
+      },
+      "sfx": [
+        {
+          "src": "whoosh",
+          "offset": 0.4,
+          "gain": 0.08
+        },
+        {
+          "src": "pop",
+          "offset": 2.05,
+          "gain": 0.12
+        }
+      ]
+    },
+    "tiers": {
+      "use": "Tier list: S/A/B/C rows, items drop into place, top tier in the accent.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 40
+        },
+        "rows": {
+          "type": "object[]",
+          "required": true,
+          "min": 2,
+          "max": 5,
+          "fields": {
+            "tier": {
+              "type": "string",
+              "required": true,
+              "max": 2
+            },
+            "items": {
+              "type": "string[]",
+              "required": true,
+              "min": 1,
+              "max": 4,
+              "itemMax": 14
+            }
+          }
+        }
+      },
+      "timing": {
+        "enter": 0.6,
+        "read": [
+          "title",
+          "rows.items"
+        ],
+        "perItem": 0.2,
+        "items": [
+          "rows.items"
+        ],
+        "min": 3.5
+      },
+      "sfx": [
+        {
+          "src": "pop",
+          "each": "rows.items",
+          "offset": 0.6,
+          "step": 0.2,
+          "gain": 0.1
+        }
+      ]
+    },
+    "flow": {
+      "use": "How something works as 2-5 steps joined by arrows (system diagrams, pipelines, processes).",
+      "fields": {
+        "title": {
+          "type": "string",
+          "max": 40
+        },
+        "nodes": {
+          "type": "string[]",
+          "required": true,
+          "min": 2,
+          "max": 5,
+          "itemMax": 30
+        },
+        "focus": {
+          "type": "integer",
+          "hint": "index of the node to highlight (the bottleneck, the key step)"
+        }
+      },
+      "timing": {
+        "enter": 0.5,
+        "read": [
+          "title",
+          "nodes"
+        ],
+        "perItem": 0.4,
+        "items": [
+          "nodes"
+        ],
+        "min": 3.0
+      },
+      "sfx": [
+        {
+          "src": "pop",
+          "each": "nodes",
+          "offset": 0.3,
+          "step": 0.4,
+          "gain": 0.1
+        }
+      ]
+    },
+    "cta": {
+      "use": "Last scene: one line and the URL or handle, held >= 2.5 s.",
+      "fields": {
+        "line": {
+          "type": "string",
+          "required": true,
+          "max": 40
+        },
+        "url": {
+          "type": "string",
+          "required": true,
+          "max": 32
+        }
+      },
+      "timing": {
+        "enter": 0.6,
+        "read": [
+          "line",
+          "url"
+        ],
+        "min": 2.6
+      },
+      "sfx": [
+        {
+          "src": "chime",
+          "offset": 0.6,
+          "gain": 0.16
+        }
+      ]
+    }
+  }
+}

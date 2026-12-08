@@ -1,0 +1,2327 @@
+{
+  "$schema": "./schemas/niches.schema.json",
+  "$comment": "Niche collection (headless CMS): each angle names a topic, the slots hook templates may use, and the formats that fit it. Ideas = angle x format x matching hook (src/reel/ideas.ts).",
+  "niches": [
+    {
+      "id": "fin",
+      "name": "Personal finance",
+      "angles": [
+        {
+          "id": "fin-1",
+          "title": "What small daily spending becomes over decades",
+          "formats": [
+            "stat-reveal",
+            "compound-calc",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "a daily coffee habit",
+            "audience": "people in their 20s",
+            "whatif": "invested your coffee money",
+            "item": "A daily latte"
+          }
+        },
+        {
+          "id": "fin-2",
+          "title": "Where a paycheck actually goes",
+          "formats": [
+            "cost-breakdown",
+            "stat-reveal",
+            "step-tutorial"
+          ],
+          "slots": {
+            "topic": "your paycheck",
+            "audience": "first-job earners",
+            "item": "Your paycheck",
+            "outcome": "keep more of each paycheck"
+          }
+        },
+        {
+          "id": "fin-3",
+          "title": "The 50/30/20 budget and its variants",
+          "formats": [
+            "step-tutorial",
+            "definition",
+            "checklist"
+          ],
+          "slots": {
+            "topic": "budgeting",
+            "term": "The 50/30/20 rule",
+            "audience": "new grads",
+            "outcome": "Build a budget",
+            "thing": "budgeting rules",
+            "before": "make a budget"
+          }
+        },
+        {
+          "id": "fin-4",
+          "title": "Emergency funds: how big and where to keep them",
+          "formats": [
+            "checklist",
+            "myth-vs-fact",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "emergency funds",
+            "belief": "Three months of savings is always enough",
+            "audience": "freelancers",
+            "before": "quit your job"
+          }
+        },
+        {
+          "id": "fin-5",
+          "title": "Credit scores, what moves them",
+          "formats": [
+            "how-it-works",
+            "myth-vs-fact",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "credit scores",
+            "belief": "Checking your score lowers it",
+            "question": "does your credit score drop when you pay off a card",
+            "thing": "credit score moves",
+            "audience": "renters"
+          }
+        },
+        {
+          "id": "fin-6",
+          "title": "Subscriptions you forgot you pay for",
+          "formats": [
+            "cost-breakdown",
+            "tip-list",
+            "quick-hack"
+          ],
+          "slots": {
+            "topic": "subscriptions",
+            "item": "The average subscription stack",
+            "action": "paying for subscriptions you forgot",
+            "thing": "subscription audits",
+            "outcome": "cut your subscriptions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inv",
+      "name": "Investing",
+      "angles": [
+        {
+          "id": "inv-1",
+          "title": "$1,000 invested in a famous stock years ago",
+          "formats": [
+            "compound-calc",
+            "data-race",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "early investing",
+            "whatif": "put $1,000 into the S&P 500 in 2010",
+            "audience": "new investors"
+          }
+        },
+        {
+          "id": "inv-2",
+          "title": "Index funds vs stock picking",
+          "formats": [
+            "x-vs-y",
+            "data-race",
+            "myth-vs-fact"
+          ],
+          "slots": {
+            "topic": "stock picking",
+            "a": "Index funds",
+            "b": "Stock picking",
+            "belief": "Pros beat the market",
+            "audience": "new investors"
+          }
+        },
+        {
+          "id": "inv-3",
+          "title": "Market crashes and recoveries",
+          "formats": [
+            "timeline-history",
+            "one-chart",
+            "data-race"
+          ],
+          "slots": {
+            "topic": "market crashes",
+            "audience": "nervous investors",
+            "question": "do markets always recover"
+          }
+        },
+        {
+          "id": "inv-4",
+          "title": "ETFs, bonds, dividends explained",
+          "formats": [
+            "definition",
+            "acronym-framework",
+            "how-it-works"
+          ],
+          "slots": {
+            "topic": "ETFs",
+            "term": "An ETF",
+            "question": "do ETFs pay dividends"
+          }
+        },
+        {
+          "id": "inv-5",
+          "title": "Fees that eat returns",
+          "formats": [
+            "cost-breakdown",
+            "compound-calc",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "fund fees",
+            "item": "A 1% fee",
+            "whatif": "paid 1% in fees for 30 years",
+            "audience": "401(k) savers"
+          }
+        },
+        {
+          "id": "inv-6",
+          "title": "Common beginner investing mistakes",
+          "formats": [
+            "mistake-fix",
+            "tip-list",
+            "checklist"
+          ],
+          "slots": {
+            "topic": "investing",
+            "audience": "beginners",
+            "action": "checking your portfolio every day",
+            "before": "buy your first stock",
+            "thing": "investing habits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI tools and news",
+      "angles": [
+        {
+          "id": "ai-1",
+          "title": "This week's AI launches",
+          "formats": [
+            "news-recap",
+            "feature-drop",
+            "ai-demo"
+          ],
+          "slots": {
+            "topic": "AI tools",
+            "product": "OpenAI",
+            "audience": "busy builders"
+          }
+        },
+        {
+          "id": "ai-2",
+          "title": "How large language models work",
+          "formats": [
+            "how-it-works",
+            "system-diagram",
+            "definition"
+          ],
+          "slots": {
+            "topic": "LLMs",
+            "term": "A large language model",
+            "question": "does ChatGPT know what it's saying"
+          }
+        },
+        {
+          "id": "ai-3",
+          "title": "AI tool X vs Y for a job",
+          "formats": [
+            "x-vs-y",
+            "tier-list",
+            "this-or-that"
+          ],
+          "slots": {
+            "topic": "AI writing tools",
+            "a": "Claude",
+            "b": "ChatGPT",
+            "thing": "AI writing tools"
+          }
+        },
+        {
+          "id": "ai-4",
+          "title": "Prompts that save an hour",
+          "formats": [
+            "ai-demo",
+            "quick-hack",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "prompting",
+            "thing": "prompts",
+            "outcome": "Write a week of posts",
+            "pov": "you asked AI to plan your week",
+            "action": "writing prompts like search queries"
+          }
+        },
+        {
+          "id": "ai-5",
+          "title": "AI myths at work",
+          "formats": [
+            "myth-vs-fact",
+            "kinetic-statement",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "AI at work",
+            "belief": "AI will replace every junior job",
+            "question": "which job did AI change most in 2026"
+          }
+        },
+        {
+          "id": "ai-6",
+          "title": "AI adoption numbers",
+          "formats": [
+            "stat-reveal",
+            "one-chart",
+            "data-race"
+          ],
+          "slots": {
+            "topic": "AI adoption",
+            "audience": "knowledge workers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saas",
+      "name": "SaaS and B2B marketing",
+      "angles": [
+        {
+          "id": "saas-1",
+          "title": "Monthly feature drop",
+          "formats": [
+            "feature-drop",
+            "product-launch",
+            "teaser-countdown"
+          ],
+          "slots": {
+            "topic": "your product",
+            "product": "Your app"
+          }
+        },
+        {
+          "id": "saas-2",
+          "title": "Customer result case study",
+          "formats": [
+            "mini-case-study",
+            "kpi-recap",
+            "review-score"
+          ],
+          "slots": {
+            "topic": "onboarding",
+            "audience": "SaaS founders"
+          }
+        },
+        {
+          "id": "saas-3",
+          "title": "Pricing page teardown",
+          "formats": [
+            "before-after",
+            "mistake-fix",
+            "cost-breakdown"
+          ],
+          "slots": {
+            "topic": "pricing pages",
+            "item": "A pricing page",
+            "audience": "founders",
+            "action": "hiding your prices"
+          }
+        },
+        {
+          "id": "saas-4",
+          "title": "Churn and retention basics",
+          "formats": [
+            "how-it-works",
+            "stat-reveal",
+            "checklist"
+          ],
+          "slots": {
+            "topic": "churn",
+            "term": "Net revenue retention",
+            "audience": "founders",
+            "before": "raise prices"
+          }
+        },
+        {
+          "id": "saas-5",
+          "title": "Launch-day checklist",
+          "formats": [
+            "checklist",
+            "step-tutorial",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "launch day",
+            "before": "launch on Product Hunt",
+            "audience": "indie hackers",
+            "thing": "launch tactics"
+          }
+        },
+        {
+          "id": "saas-6",
+          "title": "Year in numbers",
+          "formats": [
+            "kpi-recap",
+            "stat-reveal",
+            "quote-card"
+          ],
+          "slots": {
+            "topic": "our year"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "name": "Software development",
+      "angles": [
+        {
+          "id": "dev-1",
+          "title": "What happens when you type a URL",
+          "formats": [
+            "system-diagram",
+            "how-it-works",
+            "definition"
+          ],
+          "slots": {
+            "topic": "the web",
+            "question": "does a website load in under a second",
+            "term": "DNS"
+          }
+        },
+        {
+          "id": "dev-2",
+          "title": "Language popularity over time",
+          "formats": [
+            "data-race",
+            "timeline-history",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "programming languages"
+          }
+        },
+        {
+          "id": "dev-3",
+          "title": "Git habits and mistakes",
+          "formats": [
+            "mistake-fix",
+            "tip-list",
+            "quick-hack"
+          ],
+          "slots": {
+            "topic": "Git",
+            "audience": "junior devs",
+            "action": "committing straight to main",
+            "thing": "Git commands"
+          }
+        },
+        {
+          "id": "dev-4",
+          "title": "APIs explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "system-diagram"
+          ],
+          "slots": {
+            "topic": "APIs",
+            "term": "An API",
+            "question": "do apps talk to each other"
+          }
+        },
+        {
+          "id": "dev-5",
+          "title": "Framework X vs Y",
+          "formats": [
+            "x-vs-y",
+            "tier-list",
+            "this-or-that"
+          ],
+          "slots": {
+            "topic": "web frameworks",
+            "a": "React",
+            "b": "Vue",
+            "thing": "web frameworks"
+          }
+        },
+        {
+          "id": "dev-6",
+          "title": "Code review checklist",
+          "formats": [
+            "checklist",
+            "tip-list",
+            "acronym-framework"
+          ],
+          "slots": {
+            "topic": "code review",
+            "before": "approve a pull request",
+            "audience": "reviewers",
+            "thing": "review habits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "name": "Cybersecurity",
+      "angles": [
+        {
+          "id": "sec-1",
+          "title": "How long it takes to crack a password",
+          "formats": [
+            "stat-reveal",
+            "quiz-guess",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "password strength",
+            "question": "how long does it take to crack an 8-character password"
+          }
+        },
+        {
+          "id": "sec-2",
+          "title": "Scam myths vs facts",
+          "formats": [
+            "myth-vs-fact",
+            "checklist",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "online scams",
+            "belief": "Scammers only target old people",
+            "audience": "students",
+            "before": "click a link in a text"
+          }
+        },
+        {
+          "id": "sec-3",
+          "title": "Famous breaches timeline",
+          "formats": [
+            "timeline-history",
+            "data-race",
+            "news-recap"
+          ],
+          "slots": {
+            "topic": "data breaches",
+            "product": "A major retailer"
+          }
+        },
+        {
+          "id": "sec-4",
+          "title": "Two-factor authentication explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "step-tutorial"
+          ],
+          "slots": {
+            "topic": "two-factor login",
+            "term": "2FA",
+            "outcome": "Lock down your accounts"
+          }
+        },
+        {
+          "id": "sec-5",
+          "title": "Phishing red flags",
+          "formats": [
+            "checklist",
+            "mistake-fix",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "phishing",
+            "question": "which of these emails is fake",
+            "before": "open an attachment",
+            "audience": "remote teams",
+            "action": "reusing passwords"
+          }
+        },
+        {
+          "id": "sec-6",
+          "title": "Cost of a breach",
+          "formats": [
+            "cost-breakdown",
+            "stat-reveal",
+            "kpi-recap"
+          ],
+          "slots": {
+            "topic": "a data breach",
+            "item": "The average breach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biz",
+      "name": "Business history",
+      "angles": [
+        {
+          "id": "biz-1",
+          "title": "Rise and fall of a company",
+          "formats": [
+            "timeline-history",
+            "mini-case-study",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "Blockbuster",
+            "question": "did Blockbuster really turn down Netflix"
+          }
+        },
+        {
+          "id": "biz-2",
+          "title": "Revenue race of rivals",
+          "formats": [
+            "data-race",
+            "x-vs-y",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "streaming services",
+            "a": "Netflix",
+            "b": "Disney+"
+          }
+        },
+        {
+          "id": "biz-3",
+          "title": "Logo evolution",
+          "formats": [
+            "timeline-history",
+            "before-after",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "famous logos",
+            "question": "which logo changed the least"
+          }
+        },
+        {
+          "id": "biz-4",
+          "title": "Founders' early mistakes",
+          "formats": [
+            "mistake-fix",
+            "quote-card",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "startups",
+            "audience": "first-time founders",
+            "thing": "startup lessons"
+          }
+        },
+        {
+          "id": "biz-5",
+          "title": "How a business model works",
+          "formats": [
+            "how-it-works",
+            "cost-breakdown",
+            "system-diagram"
+          ],
+          "slots": {
+            "topic": "airline pricing",
+            "item": "A $200 flight",
+            "question": "do airlines make money on tickets"
+          }
+        },
+        {
+          "id": "biz-6",
+          "title": "Biggest acquisitions",
+          "formats": [
+            "top-n-countdown",
+            "tier-list",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "tech acquisitions",
+            "thing": "acquisitions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geo",
+      "name": "Geography and world",
+      "angles": [
+        {
+          "id": "geo-1",
+          "title": "Country comparisons",
+          "formats": [
+            "x-vs-y",
+            "quiz-guess",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "country sizes",
+            "a": "Australia",
+            "b": "Europe",
+            "question": "which is bigger, Australia or Europe"
+          }
+        },
+        {
+          "id": "geo-2",
+          "title": "Population over time",
+          "formats": [
+            "data-race",
+            "one-chart",
+            "timeline-history"
+          ],
+          "slots": {
+            "topic": "world population"
+          }
+        },
+        {
+          "id": "geo-3",
+          "title": "Strange borders and facts",
+          "formats": [
+            "quiz-guess",
+            "top-n-countdown",
+            "definition"
+          ],
+          "slots": {
+            "topic": "borders",
+            "question": "which country has the most neighbours",
+            "thing": "border oddities"
+          }
+        },
+        {
+          "id": "geo-4",
+          "title": "Megacities ranked",
+          "formats": [
+            "top-n-countdown",
+            "tier-list",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "megacities",
+            "thing": "megacities"
+          }
+        },
+        {
+          "id": "geo-5",
+          "title": "Why cities are where they are",
+          "formats": [
+            "how-it-works",
+            "system-diagram",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "city locations",
+            "question": "are most big cities near water"
+          }
+        },
+        {
+          "id": "geo-6",
+          "title": "Languages of the world",
+          "formats": [
+            "stat-reveal",
+            "quiz-guess",
+            "data-race"
+          ],
+          "slots": {
+            "topic": "world languages",
+            "question": "which language has the most native speakers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sci",
+      "name": "Science and space",
+      "angles": [
+        {
+          "id": "sci-1",
+          "title": "Space facts with scale",
+          "formats": [
+            "stat-reveal",
+            "quiz-guess",
+            "x-vs-y"
+          ],
+          "slots": {
+            "topic": "the solar system",
+            "a": "Earth",
+            "b": "Mars",
+            "question": "how long is a day on Venus"
+          }
+        },
+        {
+          "id": "sci-2",
+          "title": "How everyday things work",
+          "formats": [
+            "how-it-works",
+            "system-diagram",
+            "definition"
+          ],
+          "slots": {
+            "topic": "microwaves",
+            "question": "do microwaves heat from the inside out",
+            "term": "Radiation"
+          }
+        },
+        {
+          "id": "sci-3",
+          "title": "Science myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "science",
+            "belief": "We only use 10% of our brain"
+          }
+        },
+        {
+          "id": "sci-4",
+          "title": "Discoveries timeline",
+          "formats": [
+            "timeline-history",
+            "news-recap",
+            "top-n-countdown"
+          ],
+          "slots": {
+            "topic": "space exploration",
+            "thing": "space missions"
+          }
+        },
+        {
+          "id": "sci-5",
+          "title": "Body by the numbers",
+          "formats": [
+            "kpi-recap",
+            "stat-reveal",
+            "cost-breakdown"
+          ],
+          "slots": {
+            "topic": "the human body",
+            "item": "Your body"
+          }
+        },
+        {
+          "id": "sci-6",
+          "title": "Units and measures explained",
+          "formats": [
+            "definition",
+            "acronym-framework",
+            "step-tutorial"
+          ],
+          "slots": {
+            "topic": "units",
+            "term": "A light-year"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "Sports stats",
+      "angles": [
+        {
+          "id": "sport-1",
+          "title": "GOAT debates",
+          "formats": [
+            "x-vs-y",
+            "tier-list",
+            "data-race"
+          ],
+          "slots": {
+            "topic": "the GOAT debate",
+            "a": "Messi",
+            "b": "Ronaldo",
+            "thing": "all-time greats"
+          }
+        },
+        {
+          "id": "sport-2",
+          "title": "Record progressions",
+          "formats": [
+            "timeline-history",
+            "one-chart",
+            "data-race"
+          ],
+          "slots": {
+            "topic": "the 100 m record"
+          }
+        },
+        {
+          "id": "sport-3",
+          "title": "Salary and transfer money",
+          "formats": [
+            "cost-breakdown",
+            "top-n-countdown",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "athlete salaries",
+            "item": "A $50M contract",
+            "thing": "transfers"
+          }
+        },
+        {
+          "id": "sport-4",
+          "title": "Rules explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "offside",
+            "term": "Offside",
+            "question": "is this offside"
+          }
+        },
+        {
+          "id": "sport-5",
+          "title": "Season recap",
+          "formats": [
+            "kpi-recap",
+            "news-recap",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "the season"
+          }
+        },
+        {
+          "id": "sport-6",
+          "title": "Training myths",
+          "formats": [
+            "myth-vs-fact",
+            "tip-list",
+            "mistake-fix"
+          ],
+          "slots": {
+            "topic": "training",
+            "belief": "No pain, no gain",
+            "audience": "runners",
+            "action": "stretching before every run"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prod",
+      "name": "Productivity",
+      "angles": [
+        {
+          "id": "prod-1",
+          "title": "Frameworks with acronyms",
+          "formats": [
+            "acronym-framework",
+            "definition",
+            "quote-card"
+          ],
+          "slots": {
+            "topic": "goal setting",
+            "term": "SMART goals"
+          }
+        },
+        {
+          "id": "prod-2",
+          "title": "Daily routine tips",
+          "formats": [
+            "tip-list",
+            "checklist",
+            "pov-scenario"
+          ],
+          "slots": {
+            "topic": "mornings",
+            "thing": "morning habits",
+            "audience": "remote workers",
+            "pov": "you finally did deep work before 10am",
+            "outcome": "finish work by 5"
+          }
+        },
+        {
+          "id": "prod-3",
+          "title": "Time audit",
+          "formats": [
+            "cost-breakdown",
+            "stat-reveal",
+            "kpi-recap"
+          ],
+          "slots": {
+            "topic": "your week",
+            "item": "A 40-hour week"
+          }
+        },
+        {
+          "id": "prod-4",
+          "title": "Tool tier list",
+          "formats": [
+            "tier-list",
+            "x-vs-y",
+            "top-n-countdown"
+          ],
+          "slots": {
+            "topic": "note apps",
+            "thing": "note apps",
+            "a": "Notion",
+            "b": "Obsidian"
+          }
+        },
+        {
+          "id": "prod-5",
+          "title": "Meeting mistakes",
+          "formats": [
+            "mistake-fix",
+            "checklist",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "meetings",
+            "audience": "managers",
+            "action": "booking 60-minute meetings",
+            "before": "send a meeting invite"
+          }
+        },
+        {
+          "id": "prod-6",
+          "title": "Focus myths",
+          "formats": [
+            "myth-vs-fact",
+            "kinetic-statement",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "multitasking",
+            "belief": "Multitasking saves time"
+          }
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health and nutrition (cite sources)",
+      "angles": [
+        {
+          "id": "health-1",
+          "title": "Nutrition myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "nutrition",
+            "belief": "Carbs make you fat",
+            "question": "which has more protein"
+          }
+        },
+        {
+          "id": "health-2",
+          "title": "What 100 calories looks like",
+          "formats": [
+            "x-vs-y",
+            "this-or-that",
+            "cost-breakdown"
+          ],
+          "slots": {
+            "topic": "calories",
+            "a": "Almonds",
+            "b": "Broccoli",
+            "item": "100 calories"
+          }
+        },
+        {
+          "id": "health-3",
+          "title": "Sleep explained",
+          "formats": [
+            "how-it-works",
+            "definition",
+            "checklist"
+          ],
+          "slots": {
+            "topic": "sleep",
+            "term": "REM sleep",
+            "question": "do we dream every night",
+            "before": "go to bed"
+          }
+        },
+        {
+          "id": "health-4",
+          "title": "Steps and exercise numbers",
+          "formats": [
+            "stat-reveal",
+            "myth-vs-fact",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "daily steps",
+            "belief": "You need 10,000 steps a day",
+            "audience": "desk workers"
+          }
+        },
+        {
+          "id": "health-5",
+          "title": "Hydration and habits",
+          "formats": [
+            "tip-list",
+            "checklist",
+            "quick-hack"
+          ],
+          "slots": {
+            "topic": "hydration",
+            "thing": "habit tricks",
+            "outcome": "drink more water"
+          }
+        },
+        {
+          "id": "health-6",
+          "title": "Health checklist by age",
+          "formats": [
+            "checklist",
+            "step-tutorial",
+            "acronym-framework"
+          ],
+          "slots": {
+            "topic": "health checkups",
+            "before": "turn 40",
+            "audience": "people over 30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "estate",
+      "name": "Real estate",
+      "angles": [
+        {
+          "id": "estate-1",
+          "title": "Rent vs buy",
+          "formats": [
+            "x-vs-y",
+            "compound-calc",
+            "this-or-that"
+          ],
+          "slots": {
+            "topic": "renting",
+            "a": "Renting",
+            "b": "Buying"
+          }
+        },
+        {
+          "id": "estate-2",
+          "title": "Price-to-income by city",
+          "formats": [
+            "top-n-countdown",
+            "one-chart",
+            "data-race"
+          ],
+          "slots": {
+            "topic": "house prices",
+            "thing": "cities"
+          }
+        },
+        {
+          "id": "estate-3",
+          "title": "Hidden costs of buying",
+          "formats": [
+            "cost-breakdown",
+            "checklist",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "buying a home",
+            "item": "A $400k home",
+            "before": "make an offer"
+          }
+        },
+        {
+          "id": "estate-4",
+          "title": "Mortgage terms explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "acronym-framework"
+          ],
+          "slots": {
+            "topic": "mortgages",
+            "term": "APR"
+          }
+        },
+        {
+          "id": "estate-5",
+          "title": "Lease red flags",
+          "formats": [
+            "checklist",
+            "mistake-fix",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "leases",
+            "before": "sign a lease",
+            "audience": "first-time renters",
+            "action": "skipping the move-in inspection"
+          }
+        },
+        {
+          "id": "estate-6",
+          "title": "Home prices since 1980",
+          "formats": [
+            "one-chart",
+            "timeline-history",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "home prices"
+          }
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "Study skills",
+      "angles": [
+        {
+          "id": "study-1",
+          "title": "Memory techniques",
+          "formats": [
+            "tip-list",
+            "how-it-works",
+            "acronym-framework"
+          ],
+          "slots": {
+            "topic": "memory",
+            "thing": "memory tricks",
+            "outcome": "remember what you read"
+          }
+        },
+        {
+          "id": "study-2",
+          "title": "Exam prep checklist",
+          "formats": [
+            "checklist",
+            "step-tutorial",
+            "mistake-fix"
+          ],
+          "slots": {
+            "topic": "exam prep",
+            "before": "your next exam",
+            "audience": "students",
+            "action": "rereading your notes"
+          }
+        },
+        {
+          "id": "study-3",
+          "title": "Study myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "studying",
+            "belief": "Highlighting helps you learn"
+          }
+        },
+        {
+          "id": "study-4",
+          "title": "Terms every student should know",
+          "formats": [
+            "definition",
+            "quiz-guess",
+            "acronym-framework"
+          ],
+          "slots": {
+            "topic": "learning science",
+            "term": "Spaced repetition"
+          }
+        },
+        {
+          "id": "study-5",
+          "title": "Study methods ranked",
+          "formats": [
+            "tier-list",
+            "x-vs-y",
+            "top-n-countdown"
+          ],
+          "slots": {
+            "topic": "study methods",
+            "thing": "study methods",
+            "a": "Flashcards",
+            "b": "Practice tests"
+          }
+        },
+        {
+          "id": "study-6",
+          "title": "Hours that matter",
+          "formats": [
+            "stat-reveal",
+            "cost-breakdown",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "study time",
+            "item": "A 2-hour study session"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lang",
+      "name": "Languages",
+      "angles": [
+        {
+          "id": "lang-1",
+          "title": "Word of the day",
+          "formats": [
+            "definition",
+            "quote-card",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "Spanish",
+            "term": "Sobremesa",
+            "question": "what does sobremesa mean"
+          }
+        },
+        {
+          "id": "lang-2",
+          "title": "False friends quiz",
+          "formats": [
+            "quiz-guess",
+            "this-or-that",
+            "mistake-fix"
+          ],
+          "slots": {
+            "topic": "false friends",
+            "question": "what does 'embarazada' mean",
+            "audience": "Spanish learners",
+            "action": "translating word for word"
+          }
+        },
+        {
+          "id": "lang-3",
+          "title": "Phrase this or that",
+          "formats": [
+            "this-or-that",
+            "x-vs-y",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "British vs American English",
+            "a": "British",
+            "b": "American"
+          }
+        },
+        {
+          "id": "lang-4",
+          "title": "Hardest languages ranked",
+          "formats": [
+            "tier-list",
+            "top-n-countdown",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "languages",
+            "thing": "languages for English speakers"
+          }
+        },
+        {
+          "id": "lang-5",
+          "title": "Learning routine",
+          "formats": [
+            "step-tutorial",
+            "checklist",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "language learning",
+            "outcome": "Hold a conversation",
+            "thing": "learning habits"
+          }
+        },
+        {
+          "id": "lang-6",
+          "title": "Language myths",
+          "formats": [
+            "myth-vs-fact",
+            "kinetic-statement",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "language learning",
+            "belief": "Adults can't learn languages"
+          }
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "name": "Careers and salary",
+      "angles": [
+        {
+          "id": "career-1",
+          "title": "Salary tier list by role",
+          "formats": [
+            "tier-list",
+            "top-n-countdown",
+            "data-race"
+          ],
+          "slots": {
+            "topic": "tech salaries",
+            "thing": "tech jobs"
+          }
+        },
+        {
+          "id": "career-2",
+          "title": "Negotiation mistakes",
+          "formats": [
+            "mistake-fix",
+            "tip-list",
+            "checklist"
+          ],
+          "slots": {
+            "topic": "salary negotiation",
+            "audience": "new hires",
+            "action": "taking the first offer",
+            "before": "accept an offer"
+          }
+        },
+        {
+          "id": "career-3",
+          "title": "Career path timelines",
+          "formats": [
+            "timeline-history",
+            "how-it-works",
+            "step-tutorial"
+          ],
+          "slots": {
+            "topic": "becoming a designer",
+            "outcome": "Land your first design job"
+          }
+        },
+        {
+          "id": "career-4",
+          "title": "Resume before/after",
+          "formats": [
+            "before-after",
+            "mistake-fix",
+            "checklist"
+          ],
+          "slots": {
+            "topic": "resumes",
+            "audience": "job seekers",
+            "before": "hit apply"
+          }
+        },
+        {
+          "id": "career-5",
+          "title": "Remote vs office",
+          "formats": [
+            "this-or-that",
+            "x-vs-y",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "remote work",
+            "a": "Remote",
+            "b": "Office"
+          }
+        },
+        {
+          "id": "career-6",
+          "title": "Interview questions",
+          "formats": [
+            "quiz-guess",
+            "tip-list",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "interviews",
+            "question": "what's the best answer to 'tell me about yourself'",
+            "thing": "interview answers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "econ",
+      "name": "Economics",
+      "angles": [
+        {
+          "id": "econ-1",
+          "title": "Inflation time machine",
+          "formats": [
+            "one-chart",
+            "timeline-history",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "grocery prices",
+            "whatif": "kept $10,000 in cash since 2000"
+          }
+        },
+        {
+          "id": "econ-2",
+          "title": "GDP race",
+          "formats": [
+            "data-race",
+            "one-chart",
+            "top-n-countdown"
+          ],
+          "slots": {
+            "topic": "the world's biggest economies",
+            "thing": "economies"
+          }
+        },
+        {
+          "id": "econ-3",
+          "title": "Economic terms explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "acronym-framework"
+          ],
+          "slots": {
+            "topic": "interest rates",
+            "term": "Inflation",
+            "question": "do interest rates go up when prices rise"
+          }
+        },
+        {
+          "id": "econ-4",
+          "title": "Where taxes go",
+          "formats": [
+            "cost-breakdown",
+            "stat-reveal",
+            "kpi-recap"
+          ],
+          "slots": {
+            "topic": "taxes",
+            "item": "Every $100 of tax"
+          }
+        },
+        {
+          "id": "econ-5",
+          "title": "Economic myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "the economy",
+            "belief": "Printing money always causes inflation"
+          }
+        },
+        {
+          "id": "econ-6",
+          "title": "Wages vs prices",
+          "formats": [
+            "one-chart",
+            "x-vs-y",
+            "compound-calc"
+          ],
+          "slots": {
+            "topic": "wages",
+            "a": "Wages",
+            "b": "Rent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "name": "Climate and energy",
+      "angles": [
+        {
+          "id": "climate-1",
+          "title": "Energy mix race",
+          "formats": [
+            "data-race",
+            "one-chart",
+            "timeline-history"
+          ],
+          "slots": {
+            "topic": "solar power"
+          }
+        },
+        {
+          "id": "climate-2",
+          "title": "EV vs gas cost",
+          "formats": [
+            "x-vs-y",
+            "cost-breakdown",
+            "compound-calc"
+          ],
+          "slots": {
+            "topic": "EV ownership",
+            "a": "Electric",
+            "b": "Gas",
+            "item": "A tank of gas"
+          }
+        },
+        {
+          "id": "climate-3",
+          "title": "Climate myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "climate",
+            "belief": "One cold winter disproves warming"
+          }
+        },
+        {
+          "id": "climate-4",
+          "title": "How a heat pump works",
+          "formats": [
+            "how-it-works",
+            "system-diagram",
+            "definition"
+          ],
+          "slots": {
+            "topic": "heat pumps",
+            "term": "A heat pump",
+            "question": "does a heat pump work in winter"
+          }
+        },
+        {
+          "id": "climate-5",
+          "title": "Household carbon breakdown",
+          "formats": [
+            "cost-breakdown",
+            "kpi-recap",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "your carbon footprint",
+            "item": "An average household",
+            "thing": "easy swaps"
+          }
+        },
+        {
+          "id": "climate-6",
+          "title": "Record temperatures",
+          "formats": [
+            "one-chart",
+            "stat-reveal",
+            "timeline-history"
+          ],
+          "slots": {
+            "topic": "global temperatures"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "name": "Cars and EVs",
+      "angles": [
+        {
+          "id": "auto-1",
+          "title": "Spec showdowns",
+          "formats": [
+            "x-vs-y",
+            "this-or-that",
+            "tier-list"
+          ],
+          "slots": {
+            "topic": "family SUVs",
+            "a": "Model Y",
+            "b": "RAV4",
+            "thing": "family SUVs"
+          }
+        },
+        {
+          "id": "auto-2",
+          "title": "Total cost of ownership",
+          "formats": [
+            "cost-breakdown",
+            "compound-calc",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "car ownership",
+            "item": "A $35k car"
+          }
+        },
+        {
+          "id": "auto-3",
+          "title": "Sales race",
+          "formats": [
+            "data-race",
+            "one-chart",
+            "top-n-countdown"
+          ],
+          "slots": {
+            "topic": "EV sales",
+            "thing": "EV brands"
+          }
+        },
+        {
+          "id": "auto-4",
+          "title": "Car tech explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "system-diagram"
+          ],
+          "slots": {
+            "topic": "regenerative braking",
+            "term": "Regenerative braking"
+          }
+        },
+        {
+          "id": "auto-5",
+          "title": "Buying mistakes",
+          "formats": [
+            "mistake-fix",
+            "checklist",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "car buying",
+            "audience": "first-time buyers",
+            "before": "sign at the dealer",
+            "action": "negotiating the monthly payment"
+          }
+        },
+        {
+          "id": "auto-6",
+          "title": "Range myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "EV range",
+            "belief": "EVs can't handle road trips"
+          }
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "angles": [
+        {
+          "id": "travel-1",
+          "title": "Trip cost breakdown",
+          "formats": [
+            "cost-breakdown",
+            "x-vs-y",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "a week in Japan",
+            "item": "A week in Tokyo"
+          }
+        },
+        {
+          "id": "travel-2",
+          "title": "Cheapest month to fly",
+          "formats": [
+            "one-chart",
+            "quiz-guess",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "flight prices",
+            "question": "which month is cheapest to fly to Europe"
+          }
+        },
+        {
+          "id": "travel-3",
+          "title": "Packing checklist",
+          "formats": [
+            "checklist",
+            "tip-list",
+            "quick-hack"
+          ],
+          "slots": {
+            "topic": "packing",
+            "before": "pack for a long flight",
+            "thing": "packing hacks",
+            "outcome": "travel carry-on only"
+          }
+        },
+        {
+          "id": "travel-4",
+          "title": "Busiest airports ranked",
+          "formats": [
+            "top-n-countdown",
+            "data-race",
+            "tier-list"
+          ],
+          "slots": {
+            "topic": "airports",
+            "thing": "airports"
+          }
+        },
+        {
+          "id": "travel-5",
+          "title": "Travel mistakes",
+          "formats": [
+            "mistake-fix",
+            "tip-list",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "travel",
+            "audience": "first-time travellers",
+            "action": "exchanging money at the airport"
+          }
+        },
+        {
+          "id": "travel-6",
+          "title": "Points and miles explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "step-tutorial"
+          ],
+          "slots": {
+            "topic": "air miles",
+            "term": "Air miles",
+            "outcome": "Fly business on points"
+          }
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "name": "Gaming",
+      "angles": [
+        {
+          "id": "game-1",
+          "title": "Best-selling games race",
+          "formats": [
+            "data-race",
+            "top-n-countdown",
+            "timeline-history"
+          ],
+          "slots": {
+            "topic": "video game sales",
+            "thing": "best-selling games"
+          }
+        },
+        {
+          "id": "game-2",
+          "title": "Console wars",
+          "formats": [
+            "x-vs-y",
+            "tier-list",
+            "this-or-that"
+          ],
+          "slots": {
+            "topic": "consoles",
+            "a": "PlayStation",
+            "b": "Xbox",
+            "thing": "consoles"
+          }
+        },
+        {
+          "id": "game-3",
+          "title": "Game history timeline",
+          "formats": [
+            "timeline-history",
+            "quiz-guess",
+            "news-recap"
+          ],
+          "slots": {
+            "topic": "Nintendo",
+            "question": "what was Nintendo's first product"
+          }
+        },
+        {
+          "id": "game-4",
+          "title": "Where a $70 game's money goes",
+          "formats": [
+            "cost-breakdown",
+            "stat-reveal",
+            "kpi-recap"
+          ],
+          "slots": {
+            "topic": "game prices",
+            "item": "A $70 game"
+          }
+        },
+        {
+          "id": "game-5",
+          "title": "Gaming myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "gaming",
+            "belief": "Gaming rots your brain"
+          }
+        },
+        {
+          "id": "game-6",
+          "title": "Patch notes recap",
+          "formats": [
+            "feature-drop",
+            "news-recap",
+            "tier-list"
+          ],
+          "slots": {
+            "topic": "the new patch",
+            "product": "The latest patch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "name": "Film, TV and music",
+      "angles": [
+        {
+          "id": "film-1",
+          "title": "Box office race",
+          "formats": [
+            "data-race",
+            "top-n-countdown",
+            "one-chart"
+          ],
+          "slots": {
+            "topic": "the box office",
+            "thing": "highest-grossing films"
+          }
+        },
+        {
+          "id": "film-2",
+          "title": "Streaming payouts",
+          "formats": [
+            "cost-breakdown",
+            "stat-reveal",
+            "x-vs-y"
+          ],
+          "slots": {
+            "topic": "streaming royalties",
+            "item": "One million streams",
+            "a": "Spotify",
+            "b": "Apple Music"
+          }
+        },
+        {
+          "id": "film-3",
+          "title": "Franchise timelines",
+          "formats": [
+            "timeline-history",
+            "quiz-guess",
+            "tier-list"
+          ],
+          "slots": {
+            "topic": "the Marvel films",
+            "thing": "Marvel films",
+            "question": "which Marvel film came first"
+          }
+        },
+        {
+          "id": "film-4",
+          "title": "Film terms explained",
+          "formats": [
+            "definition",
+            "how-it-works",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "film making",
+            "term": "A jump cut"
+          }
+        },
+        {
+          "id": "film-5",
+          "title": "Iconic quotes",
+          "formats": [
+            "quote-card",
+            "quiz-guess",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "film quotes",
+            "question": "which film is this line from"
+          }
+        },
+        {
+          "id": "film-6",
+          "title": "Award season recap",
+          "formats": [
+            "news-recap",
+            "kpi-recap",
+            "top-n-countdown"
+          ],
+          "slots": {
+            "topic": "the Oscars",
+            "thing": "winners"
+          }
+        }
+      ]
+    },
+    {
+      "id": "psych",
+      "name": "Psychology",
+      "angles": [
+        {
+          "id": "psych-1",
+          "title": "Cognitive biases explained",
+          "formats": [
+            "definition",
+            "quiz-guess",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "cognitive biases",
+            "term": "Confirmation bias",
+            "thing": "biases"
+          }
+        },
+        {
+          "id": "psych-2",
+          "title": "Psychology myths",
+          "formats": [
+            "myth-vs-fact",
+            "kinetic-statement",
+            "quiz-guess"
+          ],
+          "slots": {
+            "topic": "psychology",
+            "belief": "Opposites attract"
+          }
+        },
+        {
+          "id": "psych-3",
+          "title": "Habit loops",
+          "formats": [
+            "how-it-works",
+            "system-diagram",
+            "step-tutorial"
+          ],
+          "slots": {
+            "topic": "habits",
+            "outcome": "Build a habit",
+            "question": "do habits really take 21 days"
+          }
+        },
+        {
+          "id": "psych-4",
+          "title": "Persuasion frameworks",
+          "formats": [
+            "acronym-framework",
+            "tip-list",
+            "quote-card"
+          ],
+          "slots": {
+            "topic": "persuasion"
+          }
+        },
+        {
+          "id": "psych-5",
+          "title": "Decision traps",
+          "formats": [
+            "mistake-fix",
+            "checklist",
+            "pov-scenario"
+          ],
+          "slots": {
+            "topic": "decision making",
+            "audience": "managers",
+            "action": "deciding when you're tired",
+            "pov": "you said yes to everything again"
+          }
+        },
+        {
+          "id": "psych-6",
+          "title": "Happiness by the numbers",
+          "formats": [
+            "stat-reveal",
+            "one-chart",
+            "kpi-recap"
+          ],
+          "slots": {
+            "topic": "happiness"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creator",
+      "name": "Creator economy and marketing",
+      "angles": [
+        {
+          "id": "creator-1",
+          "title": "Hook tips",
+          "formats": [
+            "tip-list",
+            "before-after",
+            "mistake-fix"
+          ],
+          "slots": {
+            "topic": "hooks",
+            "thing": "hook formulas",
+            "audience": "new creators",
+            "action": "opening with your logo"
+          }
+        },
+        {
+          "id": "creator-2",
+          "title": "Algorithm news",
+          "formats": [
+            "news-recap",
+            "feature-drop",
+            "myth-vs-fact"
+          ],
+          "slots": {
+            "topic": "the Reels algorithm",
+            "product": "Instagram",
+            "belief": "Posting daily is required"
+          }
+        },
+        {
+          "id": "creator-3",
+          "title": "Benchmarks by platform",
+          "formats": [
+            "stat-reveal",
+            "x-vs-y",
+            "tier-list"
+          ],
+          "slots": {
+            "topic": "engagement rates",
+            "a": "Reels",
+            "b": "Shorts",
+            "thing": "platforms"
+          }
+        },
+        {
+          "id": "creator-4",
+          "title": "Content repurposing",
+          "formats": [
+            "step-tutorial",
+            "how-it-works",
+            "checklist"
+          ],
+          "slots": {
+            "topic": "repurposing",
+            "outcome": "Turn one post into five",
+            "before": "post your next video"
+          }
+        },
+        {
+          "id": "creator-5",
+          "title": "Creator income breakdown",
+          "formats": [
+            "cost-breakdown",
+            "kpi-recap",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "creator income",
+            "item": "A creator's $10k month"
+          }
+        },
+        {
+          "id": "creator-6",
+          "title": "Viral quiz",
+          "formats": [
+            "quiz-guess",
+            "this-or-that",
+            "pov-scenario"
+          ],
+          "slots": {
+            "topic": "social media",
+            "question": "which platform pays creators most",
+            "pov": "your video hit 1M views overnight"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecom",
+      "name": "E-commerce and small business",
+      "angles": [
+        {
+          "id": "ecom-1",
+          "title": "Unit economics",
+          "formats": [
+            "cost-breakdown",
+            "stat-reveal",
+            "how-it-works"
+          ],
+          "slots": {
+            "topic": "unit economics",
+            "item": "A $40 T-shirt"
+          }
+        },
+        {
+          "id": "ecom-2",
+          "title": "Launch checklist",
+          "formats": [
+            "checklist",
+            "step-tutorial",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "opening a store",
+            "before": "open your online store",
+            "thing": "launch tactics",
+            "audience": "first-time sellers"
+          }
+        },
+        {
+          "id": "ecom-3",
+          "title": "Store before/after",
+          "formats": [
+            "before-after",
+            "mistake-fix",
+            "mini-case-study"
+          ],
+          "slots": {
+            "topic": "product pages",
+            "audience": "store owners",
+            "action": "using stock photos"
+          }
+        },
+        {
+          "id": "ecom-4",
+          "title": "Platform comparison",
+          "formats": [
+            "x-vs-y",
+            "tier-list",
+            "this-or-that"
+          ],
+          "slots": {
+            "topic": "store builders",
+            "a": "Shopify",
+            "b": "WooCommerce",
+            "thing": "store builders"
+          }
+        },
+        {
+          "id": "ecom-5",
+          "title": "Sales results",
+          "formats": [
+            "kpi-recap",
+            "mini-case-study",
+            "review-score"
+          ],
+          "slots": {
+            "topic": "Black Friday"
+          }
+        },
+        {
+          "id": "ecom-6",
+          "title": "Shipping and returns explained",
+          "formats": [
+            "how-it-works",
+            "definition",
+            "system-diagram"
+          ],
+          "slots": {
+            "topic": "fulfilment",
+            "term": "3PL",
+            "question": "where does a parcel go after you click buy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Food and cooking",
+      "angles": [
+        {
+          "id": "food-1",
+          "title": "Price of a meal",
+          "formats": [
+            "cost-breakdown",
+            "x-vs-y",
+            "stat-reveal"
+          ],
+          "slots": {
+            "topic": "eating out",
+            "item": "A $20 burrito",
+            "a": "Cooking",
+            "b": "Takeout"
+          }
+        },
+        {
+          "id": "food-2",
+          "title": "Kitchen hacks",
+          "formats": [
+            "quick-hack",
+            "tip-list",
+            "before-after"
+          ],
+          "slots": {
+            "topic": "cooking",
+            "outcome": "Meal prep a week",
+            "thing": "kitchen hacks",
+            "action": "storing tomatoes in the fridge"
+          }
+        },
+        {
+          "id": "food-3",
+          "title": "Food myths",
+          "formats": [
+            "myth-vs-fact",
+            "quiz-guess",
+            "kinetic-statement"
+          ],
+          "slots": {
+            "topic": "cooking",
+            "belief": "Searing meat seals in juices"
+          }
+        },
+        {
+          "id": "food-4",
+          "title": "Food history",
+          "formats": [
+            "timeline-history",
+            "quiz-guess",
+            "definition"
+          ],
+          "slots": {
+            "topic": "pizza",
+            "question": "where was the tomato first eaten",
+            "term": "Umami"
+          }
+        },
+        {
+          "id": "food-5",
+          "title": "Recipe steps",
+          "formats": [
+            "step-tutorial",
+            "checklist",
+            "tip-list"
+          ],
+          "slots": {
+            "topic": "sourdough",
+            "outcome": "Bake sourdough at home",
+            "thing": "recipe tips"
+          }
+        },
+        {
+          "id": "food-6",
+          "title": "Ingredients ranked",
+          "formats": [
+            "tier-list",
+            "top-n-countdown",
+            "this-or-that"
+          ],
+          "slots": {
+            "topic": "cooking oils",
+            "thing": "cooking oils",
+            "a": "Olive oil",
+            "b": "Butter"
+          }
+        }
+      ]
+    }
+  ]
+}

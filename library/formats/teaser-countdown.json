@@ -1,0 +1,38 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "teaser-countdown",
+  "title": "Launch in 3 days",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "poster",
+      "kicker": "Coming soon",
+      "figure": "3",
+      "lines": [
+        "days until",
+        "everything gets faster"
+      ]
+    },
+    {
+      "type": "title",
+      "text": "Reelsmith 1.0",
+      "sub": "Friday, 10:00 GMT",
+      "accent": [
+        "1.0"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Get notified.",
+      "url": "reelsmith.dev"
+    }
+  ],
+  "sources": [
+    "Launch plan: Friday 10:00 GMT"
+  ]
+}

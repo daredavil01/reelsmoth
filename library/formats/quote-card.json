@@ -1,0 +1,33 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "quote-card",
+  "title": "Plant the tree today",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "quote",
+      "text": "The best time to plant a tree was 20 years ago. The second best time is now.",
+      "by": "Proverb",
+      "accent": [
+        "now."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Start the thing you keep postponing. Today counts.",
+      "accent": [
+        "Today"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Tag someone who needs this.",
+      "url": "@reelsmith"
+    }
+  ]
+}

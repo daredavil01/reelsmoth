@@ -1,0 +1,86 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "data-race",
+  "title": "Market share race",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "1990-2025",
+      "text": "Watch the leader change",
+      "accent": [
+        "leader"
+      ]
+    },
+    {
+      "type": "race",
+      "title": "Market share, %",
+      "steps": [
+        "1990",
+        "2000",
+        "2010",
+        "2020",
+        "2025"
+      ],
+      "series": [
+        {
+          "label": "Alpha",
+          "values": [
+            42,
+            35,
+            22,
+            15,
+            11
+          ]
+        },
+        {
+          "label": "Beta",
+          "values": [
+            18,
+            30,
+            34,
+            28,
+            24
+          ]
+        },
+        {
+          "label": "Gamma",
+          "values": [
+            5,
+            12,
+            25,
+            33,
+            38
+          ]
+        },
+        {
+          "label": "Delta",
+          "values": [
+            20,
+            14,
+            10,
+            12,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Gamma went from last to first in 30 years.",
+      "accent": [
+        "first"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Which race next?",
+      "url": "@reelsmith"
+    }
+  ]
+}

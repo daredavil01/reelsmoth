@@ -1,0 +1,57 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "top-n-countdown",
+  "title": "5 cities where rent eats half your pay",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Ranked",
+      "text": "5 cities where rent eats half your pay",
+      "accent": [
+        "half"
+      ]
+    },
+    {
+      "type": "item",
+      "n": "5",
+      "title": "Lisbon",
+      "body": "Median 1-bed: 48% of a local salary"
+    },
+    {
+      "type": "item",
+      "n": "4",
+      "title": "Dublin",
+      "body": "52% of the median take-home"
+    },
+    {
+      "type": "item",
+      "n": "3",
+      "title": "Toronto",
+      "body": "55%, up 9 points in five years"
+    },
+    {
+      "type": "item",
+      "n": "2",
+      "title": "London",
+      "body": "61% for a one-bed in zone 2"
+    },
+    {
+      "type": "item",
+      "n": "1",
+      "title": "Hong Kong",
+      "body": "72%: the most expensive anywhere",
+      "hero": true
+    },
+    {
+      "type": "cta",
+      "line": "Which city surprised you?",
+      "url": "@reelsmith"
+    }
+  ]
+}

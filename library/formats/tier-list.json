@@ -1,0 +1,65 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "tier-list",
+  "title": "Note apps tier list",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Ranked",
+      "text": "Every note app, ranked",
+      "accent": [
+        "ranked"
+      ]
+    },
+    {
+      "type": "tiers",
+      "rows": [
+        {
+          "tier": "S",
+          "items": [
+            "Obsidian",
+            "Notion"
+          ]
+        },
+        {
+          "tier": "A",
+          "items": [
+            "Apple Notes",
+            "Bear"
+          ]
+        },
+        {
+          "tier": "B",
+          "items": [
+            "OneNote",
+            "Evernote"
+          ]
+        },
+        {
+          "tier": "C",
+          "items": [
+            "Sticky notes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Hot take: Apple Notes beats most paid apps.",
+      "accent": [
+        "Apple"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Fight me in the comments.",
+      "url": "@reelsmith"
+    }
+  ]
+}

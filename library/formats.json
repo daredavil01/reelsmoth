@@ -1,0 +1,1013 @@
+{
+  "$schema": "./schemas/formats.schema.json",
+  "$comment": "Format collection (headless CMS). Each express format has a tested example at library/formats/<id>.json. Edit, then run npm run library.",
+  "formats": [
+    {
+      "id": "stat-reveal",
+      "title": "Stat reveal",
+      "shelf": "Data stories",
+      "express": true,
+      "length": "12-20 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "reels",
+        "tiktok",
+        "linkedin",
+        "x"
+      ],
+      "scenes": [
+        "hook",
+        "stat",
+        "compare",
+        "text",
+        "cta"
+      ],
+      "beats": "hook-number 0-2 · stat 2-5 · compare 5-9 · so-what 9-13 · cta",
+      "useWhen": "One surprising number carries the whole video.",
+      "hooks": [
+        "shock-stat",
+        "count-up",
+        "watch-it-grow",
+        "curiosity-gap",
+        "contrarian",
+        "time-machine",
+        "what-if",
+        "cost-of-not"
+      ]
+    },
+    {
+      "id": "top-n-countdown",
+      "title": "Top N countdown",
+      "shelf": "Lists",
+      "express": true,
+      "length": "20-45 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "tiktok",
+        "reels"
+      ],
+      "scenes": [
+        "hook",
+        "item",
+        "item",
+        "item",
+        "item",
+        "item",
+        "cta"
+      ],
+      "beats": "hook · item 5..2 (3-4 s each) · item 1 hero · cta",
+      "useWhen": "Ranked items where #1 is the payoff; counts down to keep people watching.",
+      "hooks": [
+        "numbered",
+        "number-one-tease",
+        "ranked-all",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "tip-list",
+      "title": "Tip list",
+      "shelf": "Lists",
+      "express": true,
+      "length": "20-40 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "linkedin",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "item",
+        "item",
+        "item",
+        "item",
+        "list",
+        "cta"
+      ],
+      "beats": "hook · tip 1..N (3-5 s each) · recap list · cta",
+      "useWhen": "Practical tips the viewer can use today; a recap at the end gets saves.",
+      "hooks": [
+        "numbered",
+        "relief",
+        "identity-callout",
+        "stop-imperative",
+        "contrarian",
+        "curiosity-gap",
+        "before-you",
+        "mistakes"
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "Before / after",
+      "shelf": "Transformations",
+      "express": true,
+      "length": "12-20 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "tiktok",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "compare",
+        "list",
+        "cta"
+      ],
+      "beats": "hook (flash the after) · compare before-after · how (list) · cta",
+      "useWhen": "A transformation: messy to clean, slow to fast, old to new.",
+      "hooks": [
+        "result-first",
+        "direct-promise",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "myth-vs-fact",
+      "title": "Myth vs fact",
+      "shelf": "Explainers",
+      "express": true,
+      "length": "15-25 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "tiktok",
+        "linkedin"
+      ],
+      "scenes": [
+        "hook",
+        "compare",
+        "stat",
+        "text",
+        "cta"
+      ],
+      "beats": "hook (myth stamp) · compare myth-fact · evidence stat · takeaway · cta",
+      "useWhen": "A popular belief that is wrong, busted with one piece of evidence.",
+      "hooks": [
+        "myth-stamp",
+        "contrarian",
+        "curiosity-gap",
+        "shock-stat",
+        "stop-imperative",
+        "fill-blank"
+      ]
+    },
+    {
+      "id": "x-vs-y",
+      "title": "X vs Y",
+      "shelf": "Comparisons",
+      "express": true,
+      "length": "20-35 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "tiktok",
+        "x"
+      ],
+      "scenes": [
+        "hook",
+        "compare",
+        "bars",
+        "text",
+        "cta"
+      ],
+      "beats": "hook · compare vs · bars (rounds) · verdict · cta",
+      "useWhen": "Two options head to head with a clear verdict.",
+      "hooks": [
+        "versus",
+        "contrarian",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "timeline-history",
+      "title": "Timeline",
+      "shelf": "History",
+      "express": true,
+      "length": "30-60 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "youtube"
+      ],
+      "scenes": [
+        "hook",
+        "timeline",
+        "stat",
+        "cta"
+      ],
+      "beats": "hook (end state) · timeline (eras) · today · cta",
+      "useWhen": "How something changed over years: history, evolution, roadmaps.",
+      "hooks": [
+        "time-machine",
+        "mid-action",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "shelf": "Explainers",
+      "express": true,
+      "length": "30-60 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "linkedin",
+        "youtube"
+      ],
+      "scenes": [
+        "hook",
+        "flow",
+        "list",
+        "text",
+        "cta"
+      ],
+      "beats": "question · flow (parts) · steps · aha · cta",
+      "useWhen": "A process or system explained in plain steps.",
+      "hooks": [
+        "why-question",
+        "curiosity-gap",
+        "define-fast"
+      ]
+    },
+    {
+      "id": "quote-card",
+      "title": "Quote card",
+      "shelf": "Text",
+      "express": true,
+      "length": "8-15 s",
+      "aspect": "9:16",
+      "platforms": [
+        "linkedin",
+        "x",
+        "whatsapp",
+        "reels"
+      ],
+      "scenes": [
+        "quote",
+        "text",
+        "cta"
+      ],
+      "beats": "quote · context · cta",
+      "useWhen": "A line worth quoting, exact words, with attribution.",
+      "hooks": [
+        "fill-blank",
+        "social-proof",
+        "contrarian"
+      ]
+    },
+    {
+      "id": "quick-hack",
+      "title": "Quick hack",
+      "shelf": "Tips",
+      "express": true,
+      "length": "10-18 s",
+      "aspect": "9:16",
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "item",
+        "text",
+        "cta"
+      ],
+      "beats": "problem · hack (prompt or item) · result · cta",
+      "useWhen": "One trick that solves one annoying problem, fast.",
+      "hooks": [
+        "direct-promise",
+        "stop-imperative",
+        "relief",
+        "curiosity-gap",
+        "identity-callout"
+      ]
+    },
+    {
+      "id": "mini-case-study",
+      "title": "Mini case study",
+      "shelf": "Business",
+      "express": true,
+      "length": "25-45 s",
+      "aspect": "9:16",
+      "platforms": [
+        "linkedin",
+        "shorts"
+      ],
+      "scenes": [
+        "poster",
+        "text",
+        "list",
+        "kpis",
+        "text",
+        "cta"
+      ],
+      "beats": "result poster · situation · moves · outcome kpis · lesson · cta",
+      "useWhen": "A result, then the story of how it happened.",
+      "hooks": [
+        "result-first",
+        "curiosity-gap",
+        "social-proof"
+      ]
+    },
+    {
+      "id": "product-launch",
+      "title": "Product launch",
+      "shelf": "Launches",
+      "express": true,
+      "length": "20-45 s",
+      "aspect": "9:16",
+      "platforms": [
+        "x",
+        "linkedin",
+        "web",
+        "reels"
+      ],
+      "scenes": [
+        "hook",
+        "text",
+        "prompt",
+        "list",
+        "kpis",
+        "cta"
+      ],
+      "beats": "tease · problem · reveal (screen) · features · price/date · cta",
+      "useWhen": "Announce a product: problem, reveal, three features, price and date.",
+      "hooks": [
+        "new-drop",
+        "direct-promise",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "feature-drop",
+      "title": "Feature drop",
+      "shelf": "Launches",
+      "express": true,
+      "length": "12-30 s",
+      "aspect": "9:16",
+      "platforms": [
+        "x",
+        "linkedin"
+      ],
+      "scenes": [
+        "title",
+        "item",
+        "item",
+        "item",
+        "cta"
+      ],
+      "beats": "new · feature 1..3 · cta",
+      "useWhen": "A changelog or release: what's new, one feature per beat.",
+      "hooks": [
+        "new-drop",
+        "breaking"
+      ]
+    },
+    {
+      "id": "data-race",
+      "title": "Data race",
+      "shelf": "Data stories",
+      "express": true,
+      "length": "30-60 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "youtube",
+        "x"
+      ],
+      "scenes": [
+        "hook",
+        "race",
+        "text",
+        "cta"
+      ],
+      "beats": "hook (leader tease) · race · final rank · cta",
+      "useWhen": "A ranking that changes over time: who led when.",
+      "hooks": [
+        "watch-it-grow",
+        "mid-action",
+        "time-machine",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "quiz-guess",
+      "title": "Quiz",
+      "shelf": "Interactive",
+      "express": true,
+      "length": "10-20 s",
+      "aspect": "9:16",
+      "platforms": [
+        "tiktok",
+        "shorts",
+        "reels"
+      ],
+      "scenes": [
+        "quiz",
+        "text",
+        "cta"
+      ],
+      "beats": "quiz (question, options, countdown, answer) · why · cta",
+      "useWhen": "A question with options and a countdown; comments explode.",
+      "hooks": [
+        "guess",
+        "only-few"
+      ]
+    },
+    {
+      "id": "pov-scenario",
+      "title": "POV",
+      "shelf": "Interactive",
+      "express": true,
+      "length": "10-20 s",
+      "aspect": "9:16",
+      "platforms": [
+        "tiktok",
+        "reels"
+      ],
+      "scenes": [
+        "hook",
+        "prompt",
+        "text",
+        "cta"
+      ],
+      "beats": "pov hook · scenario (prompt/screen) · twist · cta",
+      "useWhen": "Puts the viewer in a moment: POV: your first invoice clears.",
+      "hooks": [
+        "pov"
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Checklist",
+      "shelf": "Lists",
+      "express": true,
+      "length": "12-25 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "linkedin"
+      ],
+      "scenes": [
+        "hook",
+        "list",
+        "cta"
+      ],
+      "beats": "promise · list (ticks) · cta (save)",
+      "useWhen": "Things to check before doing something; built for saves.",
+      "hooks": [
+        "before-you",
+        "identity-callout",
+        "checklist-promise",
+        "curiosity-gap",
+        "numbered",
+        "stop-imperative",
+        "cost-of-not"
+      ]
+    },
+    {
+      "id": "acronym-framework",
+      "title": "Framework / acronym",
+      "shelf": "Explainers",
+      "express": true,
+      "length": "20-35 s",
+      "aspect": "9:16",
+      "platforms": [
+        "linkedin",
+        "reels",
+        "shorts"
+      ],
+      "scenes": [
+        "title",
+        "item",
+        "item",
+        "item",
+        "item",
+        "item",
+        "cta"
+      ],
+      "beats": "name · letter 1..N · full list · apply · cta",
+      "useWhen": "Break a framework into its letters or parts.",
+      "hooks": [
+        "social-proof",
+        "define-fast"
+      ]
+    },
+    {
+      "id": "tier-list",
+      "title": "Tier list",
+      "shelf": "Comparisons",
+      "express": true,
+      "length": "30-60 s",
+      "aspect": "9:16",
+      "platforms": [
+        "tiktok",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "tiers",
+        "text",
+        "cta"
+      ],
+      "beats": "hook · tiers · hot pick · cta",
+      "useWhen": "Rank many options into S/A/B/C tiers; invites debate.",
+      "hooks": [
+        "ranked-all",
+        "number-one-tease",
+        "contrarian",
+        "versus"
+      ]
+    },
+    {
+      "id": "cost-breakdown",
+      "title": "Cost breakdown",
+      "shelf": "Data stories",
+      "express": true,
+      "length": "20-35 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "reels",
+        "tiktok",
+        "linkedin"
+      ],
+      "scenes": [
+        "hook",
+        "breakdown",
+        "text",
+        "cta"
+      ],
+      "beats": "total · breakdown · surprise · cta",
+      "useWhen": "Where a total goes: a price, a paycheck, a budget.",
+      "hooks": [
+        "price-tag",
+        "count-up",
+        "curiosity-gap",
+        "before-you",
+        "cost-of-not"
+      ]
+    },
+    {
+      "id": "step-tutorial",
+      "title": "Step-by-step",
+      "shelf": "Tutorials",
+      "express": true,
+      "length": "25-50 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "reels",
+        "linkedin"
+      ],
+      "scenes": [
+        "hook",
+        "item",
+        "item",
+        "item",
+        "item",
+        "cta"
+      ],
+      "beats": "result preview · step 1..N · result · cta",
+      "useWhen": "Teach a short procedure the viewer can follow.",
+      "hooks": [
+        "direct-promise",
+        "result-first",
+        "define-fast",
+        "curiosity-gap",
+        "before-you",
+        "identity-callout"
+      ]
+    },
+    {
+      "id": "news-recap",
+      "title": "News recap",
+      "shelf": "News",
+      "express": true,
+      "length": "20-40 s",
+      "aspect": "9:16",
+      "platforms": [
+        "x",
+        "linkedin",
+        "shorts"
+      ],
+      "scenes": [
+        "title",
+        "item",
+        "item",
+        "item",
+        "text",
+        "cta"
+      ],
+      "beats": "headline · item 1..3 · what's next · cta",
+      "useWhen": "This week in a topic: three things that happened and why they matter.",
+      "hooks": [
+        "breaking",
+        "curiosity-gap",
+        "numbered"
+      ]
+    },
+    {
+      "id": "carousel-video",
+      "title": "Carousel to video",
+      "shelf": "Repurpose",
+      "express": true,
+      "length": "15-40 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "linkedin"
+      ],
+      "scenes": [
+        "title",
+        "text",
+        "text",
+        "text",
+        "cta"
+      ],
+      "beats": "cover · slide 2..N (3 s each) · cta",
+      "useWhen": "Turn an existing carousel or thread into motion, one slide per beat.",
+      "hooks": [
+        "numbered",
+        "curiosity-gap",
+        "fill-blank"
+      ]
+    },
+    {
+      "id": "one-chart",
+      "title": "One chart",
+      "shelf": "Data stories",
+      "express": true,
+      "length": "15-30 s",
+      "aspect": "9:16",
+      "platforms": [
+        "linkedin",
+        "x",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "chart",
+        "text",
+        "cta"
+      ],
+      "beats": "claim · chart (line draws) · takeaway · cta",
+      "useWhen": "One line chart tells the story; the claim comes first.",
+      "hooks": [
+        "time-machine",
+        "watch-it-grow",
+        "shock-stat",
+        "contrarian",
+        "curiosity-gap",
+        "mid-action",
+        "cost-of-not"
+      ]
+    },
+    {
+      "id": "compound-calc",
+      "title": "What-if calculator",
+      "shelf": "Data stories",
+      "express": true,
+      "length": "15-25 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "tiktok",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "kpis",
+        "chart",
+        "stat",
+        "cta"
+      ],
+      "beats": "what-if · inputs (kpis) · curve (chart) · result (stat) · cta",
+      "useWhen": "Show what a habit or investment becomes over time.",
+      "hooks": [
+        "what-if",
+        "watch-it-grow",
+        "count-up",
+        "identity-callout",
+        "time-machine",
+        "cost-of-not"
+      ]
+    },
+    {
+      "id": "this-or-that",
+      "title": "This or that",
+      "shelf": "Interactive",
+      "express": true,
+      "length": "8-15 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "tiktok",
+        "whatsapp"
+      ],
+      "scenes": [
+        "hook",
+        "compare",
+        "bars",
+        "cta"
+      ],
+      "beats": "prompt · compare vs · result bars · cta",
+      "useWhen": "A quick either/or that invites a vote.",
+      "hooks": [
+        "versus",
+        "guess"
+      ]
+    },
+    {
+      "id": "kpi-recap",
+      "title": "KPI recap",
+      "shelf": "Business",
+      "express": true,
+      "length": "15-30 s",
+      "aspect": "9:16",
+      "platforms": [
+        "linkedin",
+        "web",
+        "x"
+      ],
+      "scenes": [
+        "poster",
+        "kpis",
+        "text",
+        "cta"
+      ],
+      "beats": "headline poster · kpis · highlight · cta",
+      "useWhen": "A year, quarter or launch in numbers.",
+      "hooks": [
+        "count-up",
+        "social-proof",
+        "time-machine"
+      ]
+    },
+    {
+      "id": "system-diagram",
+      "title": "System diagram",
+      "shelf": "Explainers",
+      "express": true,
+      "length": "30-60 s",
+      "aspect": "9:16",
+      "platforms": [
+        "linkedin",
+        "youtube",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "flow",
+        "text",
+        "list",
+        "cta"
+      ],
+      "beats": "problem · flow (nodes) · bottleneck · fix · cta",
+      "useWhen": "How a system works and where it breaks.",
+      "hooks": [
+        "why-question",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "mistake-fix",
+      "title": "Mistakes and fixes",
+      "shelf": "Tips",
+      "express": true,
+      "length": "20-35 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "linkedin",
+        "tiktok"
+      ],
+      "scenes": [
+        "hook",
+        "compare",
+        "compare",
+        "cta"
+      ],
+      "beats": "hook · do-dont pairs · cta",
+      "useWhen": "Common mistakes, each with its fix.",
+      "hooks": [
+        "mistakes",
+        "stop-imperative",
+        "contrarian",
+        "numbered",
+        "before-you",
+        "identity-callout",
+        "cost-of-not"
+      ]
+    },
+    {
+      "id": "kinetic-statement",
+      "title": "Kinetic statement",
+      "shelf": "Text",
+      "express": true,
+      "length": "15-30 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "tiktok",
+        "linkedin"
+      ],
+      "scenes": [
+        "text",
+        "text",
+        "text",
+        "title",
+        "cta"
+      ],
+      "beats": "line 1..N (one idea each) · punchline · cta",
+      "useWhen": "A manifesto, hot take or short essay, one line at a time.",
+      "hooks": [
+        "contrarian",
+        "fill-blank"
+      ]
+    },
+    {
+      "id": "definition",
+      "title": "Definition",
+      "shelf": "Explainers",
+      "express": true,
+      "length": "10-20 s",
+      "aspect": "9:16",
+      "platforms": [
+        "tiktok",
+        "shorts",
+        "reels"
+      ],
+      "scenes": [
+        "title",
+        "text",
+        "text",
+        "cta"
+      ],
+      "beats": "term · meaning · example · cta",
+      "useWhen": "One term, explained plainly with an example.",
+      "hooks": [
+        "define-fast",
+        "curiosity-gap",
+        "why-question",
+        "fill-blank"
+      ]
+    },
+    {
+      "id": "teaser-countdown",
+      "title": "Teaser countdown",
+      "shelf": "Launches",
+      "express": true,
+      "length": "6-15 s",
+      "aspect": "9:16",
+      "platforms": [
+        "whatsapp",
+        "x",
+        "reels"
+      ],
+      "scenes": [
+        "poster",
+        "title",
+        "cta"
+      ],
+      "beats": "date tease · glimpse · lockup · cta",
+      "useWhen": "Build anticipation before a launch or event.",
+      "hooks": [
+        "new-drop",
+        "curiosity-gap"
+      ]
+    },
+    {
+      "id": "review-score",
+      "title": "Review score",
+      "shelf": "Social proof",
+      "express": true,
+      "length": "10-15 s",
+      "aspect": "9:16",
+      "platforms": [
+        "reels",
+        "linkedin",
+        "web"
+      ],
+      "scenes": [
+        "stat",
+        "quote",
+        "cta"
+      ],
+      "beats": "score · quote · cta",
+      "useWhen": "A rating or testimonial: the score, then the words.",
+      "hooks": [
+        "social-proof",
+        "count-up"
+      ]
+    },
+    {
+      "id": "ai-demo",
+      "title": "AI prompt demo",
+      "shelf": "Launches",
+      "express": true,
+      "length": "12-25 s",
+      "aspect": "9:16",
+      "platforms": [
+        "x",
+        "linkedin",
+        "shorts"
+      ],
+      "scenes": [
+        "hook",
+        "prompt",
+        "prompt",
+        "cta"
+      ],
+      "beats": "hook · prompt · second prompt · result · cta",
+      "useWhen": "Show an AI tool working: prompts typed, answers appear.",
+      "hooks": [
+        "direct-promise",
+        "pov",
+        "new-drop"
+      ]
+    },
+    {
+      "id": "map-story",
+      "title": "Map story",
+      "shelf": "Custom",
+      "express": false,
+      "length": "20-45 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "youtube",
+        "tiktok"
+      ],
+      "scenes": [],
+      "beats": "zoom · locate · route · callouts · takeaway",
+      "useWhen": "Geography matters: routes, spreads, borders. Uses the map-route catalog component.",
+      "hooks": [
+        "why-question",
+        "curiosity-gap"
+      ],
+      "notes": "Needs maps: build with the video-director skill and catalog/data-viz/map-route."
+    },
+    {
+      "id": "scale-zoom",
+      "title": "Scale zoom",
+      "shelf": "Custom",
+      "express": false,
+      "length": "30-60 s",
+      "aspect": "9:16",
+      "platforms": [
+        "shorts",
+        "tiktok"
+      ],
+      "scenes": [],
+      "beats": "smallest · zoom steps · final",
+      "useWhen": "Size comparisons that zoom out step by step.",
+      "hooks": [
+        "curiosity-gap"
+      ],
+      "notes": "Custom camera moves: video-director."
+    },
+    {
+      "id": "hero-loop",
+      "title": "Web hero loop",
+      "shelf": "Custom",
+      "express": false,
+      "length": "5-15 s",
+      "aspect": "16:9",
+      "platforms": [
+        "web"
+      ],
+      "scenes": [],
+      "beats": "seamless loop, last frame = first",
+      "useWhen": "Muted autoplay loop for a site hero.",
+      "hooks": [],
+      "notes": "Use catalog/outros/loop-seam and the web-loop preset."
+    },
+    {
+      "id": "explainer-long",
+      "title": "Long explainer",
+      "shelf": "Custom",
+      "express": false,
+      "length": "6-15 min",
+      "aspect": "16:9",
+      "platforms": [
+        "youtube"
+      ],
+      "scenes": [],
+      "beats": "cold open · title · chapters · recap · end screen",
+      "useWhen": "Long-form YouTube with chapters.",
+      "hooks": [
+        "why-question",
+        "curiosity-gap"
+      ],
+      "notes": "Chain express reels as chapters, or use video-director with chapter-card."
+    }
+  ]
+}

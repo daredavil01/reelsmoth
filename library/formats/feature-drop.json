@@ -1,0 +1,44 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "feature-drop",
+  "title": "Monthly changelog",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": false,
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "New this month",
+      "text": "Three things you asked for",
+      "accent": [
+        "asked"
+      ]
+    },
+    {
+      "type": "item",
+      "n": "01",
+      "title": "Dark mode",
+      "body": "Follows your system setting"
+    },
+    {
+      "type": "item",
+      "n": "02",
+      "title": "CSV export",
+      "body": "Every report, one click"
+    },
+    {
+      "type": "item",
+      "n": "03",
+      "title": "Shared views",
+      "body": "Send a filtered view as a link"
+    },
+    {
+      "type": "cta",
+      "line": "Update now.",
+      "url": "app.example.com"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "news-recap",
+  "title": "This week in AI",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "This week in AI",
+      "text": "3 launches worth your time",
+      "accent": [
+        "3"
+      ]
+    },
+    {
+      "type": "item",
+      "n": "01",
+      "title": "Faster small models",
+      "body": "Same quality, a third of the cost"
+    },
+    {
+      "type": "item",
+      "n": "02",
+      "title": "Agents in the browser",
+      "body": "Booking and forms without code"
+    },
+    {
+      "type": "item",
+      "n": "03",
+      "title": "Video from a prompt",
+      "body": "Templates, not hand-made scenes"
+    },
+    {
+      "type": "text",
+      "text": "Next week: what this means for small teams.",
+      "accent": [
+        "small"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Follow for the Friday recap.",
+      "url": "@reelsmith"
+    }
+  ]
+}

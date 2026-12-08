@@ -1,0 +1,57 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "stat-reveal",
+  "title": "What $5 a day becomes",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Compound interest",
+      "text": "$5 a day turns into $378,000",
+      "accent": [
+        "$378,000"
+      ]
+    },
+    {
+      "type": "stat",
+      "value": 378000,
+      "prefix": "$",
+      "label": "after 40 years at 7% a year"
+    },
+    {
+      "type": "compare",
+      "variant": "vs",
+      "left": {
+        "label": "You paid in",
+        "items": [
+          "$73,000 total",
+          "$5 a day"
+        ]
+      },
+      "right": {
+        "label": "Growth added",
+        "items": [
+          "$305,000",
+          "4x what you saved"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Time does the heavy lifting, not the amount.",
+      "accent": [
+        "Time"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Start with $5.",
+      "url": "@reelsmith"
+    }
+  ]
+}

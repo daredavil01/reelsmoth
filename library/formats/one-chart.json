@@ -1,0 +1,64 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "one-chart",
+  "title": "House prices vs pay",
+  "aspect": "9:16",
+  "destinations": [
+    "shorts",
+    "whatsapp"
+  ],
+  "exampleData": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "Since 1980",
+      "text": "House prices outran pay by 3x",
+      "accent": [
+        "3x"
+      ]
+    },
+    {
+      "type": "chart",
+      "title": "Price-to-income ratio",
+      "points": [
+        {
+          "x": "1980",
+          "y": 3.1
+        },
+        {
+          "x": "1990",
+          "y": 3.6
+        },
+        {
+          "x": "2000",
+          "y": 4.2
+        },
+        {
+          "x": "2010",
+          "y": 5.6
+        },
+        {
+          "x": "2020",
+          "y": 7.4
+        },
+        {
+          "x": "2025",
+          "y": 8.9
+        }
+      ],
+      "note": "A home costs nearly 9 years of pay."
+    },
+    {
+      "type": "text",
+      "text": "Same job. Three times the house price.",
+      "accent": [
+        "Three"
+      ]
+    },
+    {
+      "type": "cta",
+      "line": "Share with a first-time buyer.",
+      "url": "@reelsmith"
+    }
+  ]
+}
