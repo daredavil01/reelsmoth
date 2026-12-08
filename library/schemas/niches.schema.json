@@ -99,6 +99,59 @@
         },
         "additionalProperties": false
       }
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "slotFormats": {
+      "type": "object",
+      "description": "angle slot -> formats it implies",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "stat-reveal",
+            "top-n-countdown",
+            "tip-list",
+            "before-after",
+            "myth-vs-fact",
+            "x-vs-y",
+            "timeline-history",
+            "how-it-works",
+            "quote-card",
+            "quick-hack",
+            "mini-case-study",
+            "product-launch",
+            "feature-drop",
+            "data-race",
+            "quiz-guess",
+            "pov-scenario",
+            "checklist",
+            "acronym-framework",
+            "tier-list",
+            "cost-breakdown",
+            "step-tutorial",
+            "news-recap",
+            "carousel-video",
+            "one-chart",
+            "compound-calc",
+            "this-or-that",
+            "kpi-recap",
+            "system-diagram",
+            "mistake-fix",
+            "kinetic-statement",
+            "definition",
+            "teaser-countdown",
+            "review-score",
+            "ai-demo",
+            "map-story",
+            "scale-zoom",
+            "hero-loop",
+            "explainer-long"
+          ]
+        }
+      }
     }
   },
   "required": [

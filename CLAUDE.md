@@ -17,6 +17,14 @@ Read this every session. Full background and sources: `docs/playbook.md`.
 6. Master (`scripts/master.sh`), then `scripts/encode.sh <slug> <presets>`, then `scripts/check.sh` on every export.
 7. Review your own output before showing it. Write `videos/<slug>/README.md`: brief, components, presets, sizes, sources, asset licences.
 
+## Express lane (one stop)
+Use this for a video in a library format (`bin/reel formats`, any format not marked custom). The `reel` skill replaces steps 1-4 with one stop:
+- Claude writes `videos/<slug>/reel.json` (data only; no TSX) and runs `bin/reel check` and `bin/reel sheet`.
+- Claude shows a short plan plus the sheet and waits for "go".
+- On "go", `bin/reel ship` covers steps 5-7 (master, loudness, exports, checks, README).
+
+The hard rules still hold; the blocks in `src/reel/` implement them. Words come from the user's content, and every number is sourced or labelled "Example data". Custom formats, new blocks and new components go through the full process. The block spec is `src/reel/blocks.json`; after changing it, run `npx tsx scripts/reel-docs.ts`.
+
 ## Hard rules
 - Every frame is a pure function of the frame number. No CSS transitions or animations, no `Math.random()` (use `src/lib/rand.ts`), no `Date`, no timers.
 - Never hardcode start times in components. Use offsets from named beats (`src/lib/timeline.ts`).

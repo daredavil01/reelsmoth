@@ -1,6 +1,49 @@
 {
   "$schema": "./schemas/niches.schema.json",
   "$comment": "Niche collection (headless CMS): each angle names a topic, the slots hook templates may use, and the formats that fit it. Ideas = angle x format x matching hook (src/reel/ideas.ts).",
+  "slotFormats": {
+    "a": [
+      "x-vs-y",
+      "this-or-that"
+    ],
+    "belief": [
+      "myth-vs-fact"
+    ],
+    "term": [
+      "definition"
+    ],
+    "question": [
+      "quiz-guess"
+    ],
+    "item": [
+      "cost-breakdown"
+    ],
+    "thing": [
+      "top-n-countdown",
+      "tier-list",
+      "tip-list",
+      "carousel-video"
+    ],
+    "before": [
+      "checklist"
+    ],
+    "action": [
+      "mistake-fix"
+    ],
+    "outcome": [
+      "step-tutorial"
+    ],
+    "pov": [
+      "pov-scenario"
+    ],
+    "whatif": [
+      "compound-calc"
+    ],
+    "product": [
+      "feature-drop",
+      "news-recap"
+    ]
+  },
   "niches": [
     {
       "id": "fin",

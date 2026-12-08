@@ -1,0 +1,149 @@
+{
+  "$schema": "../../src/lib/timeline.schema.json",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 2.9,
+      "label": "hook"
+    },
+    {
+      "id": "flow",
+      "start": 2.65,
+      "duration": 5.5,
+      "label": "flow"
+    },
+    {
+      "id": "kpis",
+      "start": 7.9,
+      "duration": 3.3,
+      "label": "kpis",
+      "hero": true
+    },
+    {
+      "id": "text",
+      "start": 10.95,
+      "duration": 3.6,
+      "label": "text"
+    },
+    {
+      "id": "cta",
+      "start": 14.3,
+      "duration": 3.2,
+      "label": "cta"
+    }
+  ],
+  "audio": {
+    "music": {
+      "src": "audio/music/pulse-bed.wav",
+      "dropAt": 8,
+      "dropOn": "kpis",
+      "volume": 0.55,
+      "fadeIn": 0.3,
+      "fadeOut": 1.2
+    },
+    "sfx": [
+      {
+        "beat": "hook",
+        "src": "audio/sfx/whoosh.wav",
+        "peak": 0.182,
+        "gain": 0.1,
+        "offset": 0.25
+      },
+      {
+        "beat": "flow",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.1,
+        "offset": 0.3
+      },
+      {
+        "beat": "flow",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.1,
+        "offset": 0.7
+      },
+      {
+        "beat": "flow",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.1,
+        "offset": 1.1
+      },
+      {
+        "beat": "flow",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.1,
+        "offset": 1.5
+      },
+      {
+        "beat": "flow",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.1,
+        "offset": 1.9
+      },
+      {
+        "beat": "kpis",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.12,
+        "offset": 0.4
+      },
+      {
+        "beat": "kpis",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.12,
+        "offset": 0.6
+      },
+      {
+        "beat": "kpis",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.12,
+        "offset": 0.8
+      },
+      {
+        "beat": "kpis",
+        "src": "audio/sfx/pop.wav",
+        "peak": 0.007,
+        "gain": 0.12,
+        "offset": 1
+      },
+      {
+        "beat": "kpis",
+        "src": "audio/sfx/riser.wav",
+        "peak": 1.992,
+        "gain": 0.16,
+        "offset": 0
+      },
+      {
+        "beat": "kpis",
+        "src": "audio/sfx/impact.wav",
+        "peak": 0.043,
+        "gain": 0.3,
+        "offset": 0
+      },
+      {
+        "beat": "text",
+        "src": "audio/sfx/whoosh.wav",
+        "peak": 0.182,
+        "gain": 0.08,
+        "offset": 0.2
+      },
+      {
+        "beat": "cta",
+        "src": "audio/sfx/chime.wav",
+        "peak": 0.013,
+        "gain": 0.16,
+        "offset": 0.6
+      }
+    ]
+  }
+}

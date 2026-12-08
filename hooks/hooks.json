@@ -1,0 +1,11 @@
+{
+  "description": "Validate videos/<slug>/reel.json whenever Claude writes it; errors go back to Claude (exit 2) with how much to cut.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/reel\" hook --plugin", "timeout": 30}]
+      }
+    ]
+  }
+}

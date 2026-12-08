@@ -37,6 +37,9 @@ import {ensureBundle, rel, ROOT, run} from './reel-lib';
 
 const PLAN = join(ROOT, 'planner/queue.json');
 
+// `reel ideas | head` closes the pipe early: stop quietly instead of crashing.
+process.stdout.on('error', (e: NodeJS.ErrnoException) => process.exit(e.code === 'EPIPE' ? 0 : 1));
+
 // ------------------------------------------------------------------ args
 
 const FLAGS_WITH_VALUE = new Set(['--niche', '--format', '--hook', '--q', '--limit', '--seed', '--idea', '--aspect', '--presets', '--status', '--date', '--title', '--slug', '--platform']);

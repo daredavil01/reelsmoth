@@ -1,0 +1,14 @@
+{
+  "name": "reelsmith",
+  "owner": {"name": "Reelsmith"},
+  "metadata": {"description": "Reelsmith: a Remotion video studio for Claude Code, with an express lane for short-form video."},
+  "plugins": [
+    {
+      "name": "reelsmith",
+      "source": "./",
+      "description": "Short videos from Claude at speed: idea library, tested formats, one-file recipes, one approval stop, every export checked.",
+      "category": "productivity",
+      "keywords": ["video", "remotion", "reels", "shorts"]
+    }
+  ]
+}

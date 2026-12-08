@@ -184,7 +184,7 @@ write(
       },
     },
     additionalProperties: false,
-  }),
+  }, {$comment: str, slotFormats: {type: 'object', description: 'angle slot -> formats it implies', additionalProperties: {type: 'array', items: {type: 'string', enum: formatIds}}}}),
 );
 
 // ------------------------------------------------------------------ docs/reel-blocks.md

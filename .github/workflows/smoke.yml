@@ -36,3 +36,32 @@ jobs:
             videos/demo/draft.mp4
             videos/demo/contact-sheet.png
           if-no-files-found: ignore
+
+  # Express lane: the library and every example recipe validate, the
+  # claude.ai planner agrees with them, the site builds, and one recipe
+  # renders its contact sheet through the cached-bundle path of `reel`.
+  express:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg zip
+      - run: npm ci
+      - run: npm run library:check
+      - run: npm run skill
+      - run: bin/reel check express-lane
+      - run: bin/reel sheet express-lane
+      - run: npm run site:build
+      - run: echo '{"tool_input":{"file_path":"'"$PWD"'/videos/express-lane/reel.json"}}' | bin/reel hook
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: express-lane
+          path: |
+            videos/express-lane/sheet.png
+            dist/reelsmith-planner.zip
+          if-no-files-found: ignore

@@ -40,9 +40,9 @@ Roughly 8-15x less per video. Other levers: keep CLAUDE.md under 200 lines; no `
 
 ## Formats, hooks, niches
 
-- 37 formats from the short-form research; 33 are express formats (built from blocks), 4 are custom (map story, scale zoom, web hero loop, long explainer) and route to the video-director skill.
+- 38 formats from the short-form research; 34 are express formats (built from blocks), 4 are custom (map story, scale zoom, web hero loop, long explainer) and route to the video-director skill.
 - 32 hook patterns. Show-the-result openers led a 34,635-clip TikTok study, about 2x the weakest type *(vendor, [OpusClip](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026))*; get the hook done in 2-2.5 s and hold text >= 2 s *(vendor)*.
-- 26 niches x 6 angles. Ideas = angle x format x hook whose slots the angle fills: 2,116 today, generated on demand.
+- 26 niches x 6 angles. Ideas = angle x format x hook whose slots the angle fills: 2,254 today, generated on demand.
 
 **Policy constraint that shapes the library.** YouTube's "inauthentic content" policy (renamed July 2025) names "templated storylines" and "mass-produced" videos as non-monetisable, and a July 2026 clarification made template-based content grounds for removal from monetisation ([policy](https://support.google.com/youtube/answer/1311392), [TechCrunch](https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/)); Instagram demotes accounts that mostly repost ([TechCrunch](https://techcrunch.com/2026/04/30/instagram-restricts-reach-of-content-aggregators-in-new-crackdown/)). So ideas are angles, not finished copy: every video needs its own narrative and a real source, the validator warns on unsourced numbers, and examples are never shipped as-is.
 

@@ -42,20 +42,7 @@ const DATA = new Set((hooksJson as unknown as {dataSlots: string[]}).dataSlots);
 const niches = (nichesJson as unknown as {niches: Niche[]}).niches;
 
 /** Formats an angle fits because of the content its slots promise (a/b -> a versus, belief -> a myth...). */
-const SLOT_FORMATS: Record<string, string[]> = {
-  a: ['x-vs-y', 'this-or-that'],
-  belief: ['myth-vs-fact'],
-  term: ['definition'],
-  question: ['quiz-guess'],
-  item: ['cost-breakdown'],
-  thing: ['top-n-countdown', 'tier-list', 'tip-list', 'carousel-video'],
-  before: ['checklist'],
-  action: ['mistake-fix'],
-  outcome: ['step-tutorial'],
-  pov: ['pov-scenario'],
-  whatif: ['compound-calc'],
-  product: ['feature-drop', 'news-recap'],
-};
+const SLOT_FORMATS = (nichesJson as unknown as {slotFormats: Record<string, string[]>}).slotFormats;
 
 const slotsOf = (t: string) => [...t.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
 const cap = (s: string) => s.replace(/^(["“]?)(\p{Ll})/u, (_, q: string, c: string) => q + c.toUpperCase());

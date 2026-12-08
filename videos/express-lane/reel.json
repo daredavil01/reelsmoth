@@ -1,0 +1,15 @@
+{
+  "$schema": "../../src/reel/reel.schema.json",
+  "format": "how-it-works",
+  "title": "The express lane in 20 seconds",
+  "aspect": "9:16",
+  "destinations": ["shorts", "whatsapp", "linkedin"],
+  "sources": ["Reelsmith repo: src/reel/blocks.json (21 blocks), library/formats.json (34 express formats)"],
+  "scenes": [
+    {"type": "hook", "kicker": "Reelsmith", "text": "One JSON file in. Every platform's export out.", "accent": ["JSON"]},
+    {"type": "flow", "title": "What happens", "nodes": ["reel.json", "reel check", "Contact sheet", "You say go", "Exports"], "focus": 3},
+    {"type": "kpis", "title": "Built in", "items": [{"value": "21", "label": "Blocks"}, {"value": "34", "label": "Formats"}, {"value": "4", "label": "Aspects"}, {"value": "1", "label": "Approval stop"}]},
+    {"type": "text", "text": "Claude writes the words. Scripts own the timing, sound and checks.", "accent": ["words."]},
+    {"type": "cta", "line": "Pick an idea. Say go.", "url": "@reelsmith"}
+  ]
+}

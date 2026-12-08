@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reelsmith library</title>
+<meta name="claude:search" content="A library and content planner for short-form video: browse thousands of video ideas by niche, format and platform, see each format's poster frame and contact sheet, copy a ready Claude command, and schedule videos on a status board. Dark film-editor look with vertical 9:16 frames on a strip. Also a headless recipe CMS with JSON endpoints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE work tool for people who make videos: calm, dense, exact
+   IDEA an editor's bin: formats are 9:16 frames on a strip, ideas are the shot list
+   PICTURE the strip of real poster frames, one per format, that filters the list
+   COLOUR brand ground #0E0F12, surface #1A1C21, ink #F4F1EA, accent #FF6B3D (presets/brand.json); light theme inverts
+   TYPE Inter for everything, JetBrains Mono for ids and commands
+   LAYOUT bar with tabs; strip band; filters; list. Phone: same order, one column */
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0E0F12);--surface:light-dark(#FFFFFF,#1A1C21);--ink:light-dark(#0E0F12,#F4F1EA);--muted:light-dark(#5C5C66,#9A9AA3);--line:light-dark(rgba(14,15,18,.12),rgba(255,255,255,.09));--accent:light-dark(#D4461A,#FF6B3D);--on-accent:#0E0F12;--strip:light-dark(#E6E1D6,#08090B)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+code,.mono{font-family:"JetBrains Mono",Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.bar h1{font-size:20px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+.bar .count{color:var(--muted);font-size:14px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.strip{background:var(--strip);padding-block:20px 16px}
+.strip-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.strip-head h2{font-size:clamp(24px,3vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.strip-head p{margin:0;color:var(--muted)}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px}
+.frame{flex:none;width:132px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left}
+.frame .pic{display:block;width:132px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--surface);outline:2px solid transparent;outline-offset:2px}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame .ph{display:grid;place-items:center;height:100%;color:var(--muted);font-size:13px;padding:8px;text-align:center}
+.frame b{display:block;font-size:13px;line-height:1.25;margin-top:8px}
+.frame span{display:block;font-size:13px;color:var(--muted)}
+.frame[aria-pressed=true] .pic{outline-color:var(--accent)}
+.strip-nav{display:flex;gap:8px;justify-content:flex-end}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:8px 12px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px;color:var(--muted);font-size:14px}
+.ideas{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.idea img,.idea .thumb{width:44px;aspect-ratio:9/16;border-radius:5px;object-fit:cover;background:var(--surface)}
+.idea .line{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.idea .sub{color:var(--muted);font-size:14px}
+.idea .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.blank{color:var(--accent)}
+.more{display:flex;justify-content:center;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+.card .pic{width:96px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--bg)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{margin:0;font-size:17px;line-height:1.2}
+.card p{margin:4px 0;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.custom{border-color:var(--accent);color:var(--accent)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;overflow-x:auto}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:220px}
+.col h3{margin:2px 4px 10px;font-size:15px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--muted);font-weight:500}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+.item b{display:block;line-height:1.3;margin-bottom:6px}
+.item .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item input{min-height:36px;font-size:14px;padding:4px 8px;width:auto;flex:1}
+.item .note{color:var(--muted);font-size:13px;margin-top:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar h2,.sec h2{margin:0 auto 0 0;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;line-height:1.05}
+.sample{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sec h2{margin-bottom:12px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:0;width:min(980px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;padding:18px;max-height:86vh;overflow:auto}
+.dlg img{width:100%;border-radius:8px;display:block}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;font-size:12px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:900px){.board{grid-template-columns:repeat(5,minmax(220px,1fr))}.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters .q{grid-column:1/-1}.dlg{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}}
+@media(max-width:600px){.idea{grid-template-columns:36px minmax(0,1fr)}.idea img,.idea .thumb{width:36px}.idea .acts{grid-column:2;justify-content:flex-start}.idea .line{font-size:16px}.card{grid-template-columns:72px minmax(0,1fr)}.card .pic{width:72px}.frame,.frame .pic{width:104px}}
+@media(prefers-reduced-motion:no-preference){.toast{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Reelsmith library</h1>
+  <span class="count" id="count">Loading the library…</span>
+  <nav aria-label="Sections">
+    <a href="#ideas" id="nav-ideas">Ideas</a>
+    <a href="#formats" id="nav-formats">Formats</a>
+    <a href="#planner" id="nav-planner">Planner</a>
+    <a href="#api" id="nav-api">Recipes API</a>
+  </nav>
+</header>
+
+<main>
+<section id="view-ideas">
+  <div class="band strip">
+    <div class="strip-head">
+      <h2>Pick a format, then an idea</h2>
+      <p>Each frame is the first frame of a real render. Tap one to filter the list.</p>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Formats"></div>
+    <div class="strip-nav"><button class="btn small" id="prev" aria-label="Previous formats">← Prev</button><button class="btn small" id="next" aria-label="Next formats">Next →</button></div>
+  </div>
+  <div class="band">
+    <form class="filters" id="filters">
+      <div class="q"><label for="f-q">Search ideas</label><input id="f-q" type="search" placeholder="budget, AI agents, protein…" autocomplete="off"></div>
+      <div><label for="f-niche">Niche</label><select id="f-niche"><option value="">All niches</option></select></div>
+      <div><label for="f-format">Format</label><select id="f-format"><option value="">All formats</option></select></div>
+      <div><label for="f-platform">Platform</label><select id="f-platform"><option value="">Any platform</option></select></div>
+    </form>
+    <div class="meta"><span id="shown"></span><span>Copy a command, paste it into Claude Code. Blanks in <span class="blank">{braces}</span> take a sourced number.</span></div>
+    <ul class="ideas" id="ideas"></ul>
+    <div class="more"><button class="btn" id="more" hidden>Show 40 more</button></div>
+  </div>
+</section>
+
+<section id="view-formats" class="band" hidden>
+  <div class="toolbar"><h2>Formats</h2><span class="sample">Express formats render from one reel.json. Custom ones go through the video-director skill.</span></div>
+  <div class="grid" id="formats"></div>
+</section>
+
+<section id="view-planner" class="band" hidden>
+  <div class="toolbar">
+    <h2>Planner</h2>
+    <button class="btn" id="copy-plan">Copy queue.json</button>
+    <button class="btn" id="reset-plan">Reset</button>
+  </div>
+  <p class="sample" id="plan-note"></p>
+  <div class="board" id="board"></div>
+  <details class="band" style="padding-inline:0">
+    <summary>Import a queue.json</summary>
+    <label for="import-text">Paste the contents of planner/queue.json</label>
+    <textarea id="import-text" rows="6"></textarea>
+    <p><button class="btn" id="import">Import</button> <span class="sample" id="import-msg"></span></p>
+  </details>
+</section>
+
+<section id="view-api" class="band" hidden>
+  <div class="sec">
+    <div>
+      <h2>Recipes API</h2>
+      <p>The library is plain JSON, served next to this page. Any tool can read it: a CMS, a scheduler, another agent. A recipe is a <code>reel.json</code>; Reelsmith renders it with <code>reel ship &lt;slug&gt;</code>.</p>
+      <div class="scroll"><table><thead><tr><th>Path</th><th>What</th></tr></thead><tbody id="endpoints"></tbody></table></div>
+      <h3>Destinations</h3>
+      <div class="scroll"><table><thead><tr><th>Id</th><th>Aspects</th><th>Max length</th></tr></thead><tbody id="dests"></tbody></table></div>
+    </div>
+    <div>
+      <h2>Blocks</h2>
+      <p class="sample">Scenes are built from these blocks. Limits are characters; <code>?</code> marks optional fields.</p>
+      <div class="scroll"><table><thead><tr><th>Block</th><th>Use</th></tr></thead><tbody id="blocks"></tbody></table></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg" aria-label="Format details"><div class="dlg" id="dlg-body"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const KEY = 'reelsmith.planner.v1';
+const STATUSES = ['idea', 'drafted', 'approved', 'shipped', 'posted'];
+const PAGE = 40;
+let lib = null;
+let ideas = [];
+let shown = PAGE;
+let plan = [];
+let sample = false;
+
+const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
+const copy = async (text, what) => {
+  try { await navigator.clipboard.writeText(text); toast(`Copied ${what}`); }
+  catch { toast('Copy blocked here: select the text instead'); }
+};
+const lineHtml = (line) => esc(line).replace(/\{(\w+)\}/g, '<span class="blank">{$1}</span>');
+const fmt = (id) => lib.formats.find((f) => f.id === id);
+const posterOf = (id, cls) => fmt(id)?.poster ? `<img src="previews/${esc(id)}.jpg" alt="" loading="lazy" class="${cls || ''}">` : `<span class="thumb ${cls || ''}"></span>`;
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const slugOf = (i) => `${i.angleTitle.toLowerCase().replace(/\{\w+\}/g, '').split(/[^a-z0-9]+/).filter(Boolean).slice(0, 4).join('-')}-${i.format}`;
+
+// ---------------------------------------------------------------- routing
+const VIEWS = ['ideas', 'formats', 'planner', 'api'];
+const route = () => {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'ideas';
+  for (const x of VIEWS) { $(`view-${x}`).hidden = x !== v; $(`nav-${x}`).toggleAttribute('aria-current', x === v); if (x === v) $(`nav-${x}`).setAttribute('aria-current', 'page'); }
+};
+addEventListener('hashchange', route);
+
+// ---------------------------------------------------------------- ideas
+const filtered = () => {
+  const q = $('f-q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const n = $('f-niche').value, f = $('f-format').value, p = $('f-platform').value;
+  return ideas.filter((i) => (!n || i.niche === n) && (!f || i.format === f) && (!p || i.platforms.includes(p)) && q.every((w) => `${i.line} ${i.angleTitle} ${i.nicheName}`.toLowerCase().includes(w)));
+};
+const renderIdeas = () => {
+  const list = filtered();
+  // Spread the first screen across angles and formats instead of one angle's 12 hooks.
+  const seen = new Set(), first = [], rest = [];
+  for (const i of list) { const k = `${i.angleTitle}|${i.format}`; (seen.has(k) ? rest : first).push(i); seen.add(k); }
+  const ordered = first.concat(rest);
+  $('shown').textContent = `${Math.min(shown, ordered.length).toLocaleString()} of ${ordered.length.toLocaleString()} ideas`;
+  $('ideas').innerHTML = ordered.slice(0, shown).map((i) => `
+    <li class="idea">
+      ${posterOf(i.format)}
+      <div><div class="line">${lineHtml(i.line)}</div><div class="sub">${esc(i.nicheName)} · ${esc(i.angleTitle)} · <code>${esc(i.format)}</code></div></div>
+      <div class="acts"><button class="btn small" data-cmd="${esc(i.id)}">Copy command</button><button class="btn small" data-plan="${esc(i.id)}">Plan it</button></div>
+    </li>`).join('') || '<li class="idea"><span></span><div>No ideas match. Clear a filter or try fewer words.</div></li>';
+  $('more').hidden = ordered.length <= shown;
+};
+const renderStrip = () => {
+  const cur = $('f-format').value;
+  $('reel').innerHTML = lib.formats.filter((f) => f.express).map((f) => `
+    <button class="frame" data-format="${esc(f.id)}" aria-pressed="${f.id === cur}">
+      <span class="pic">${f.poster ? `<img src="previews/${esc(f.id)}.jpg" alt="${esc(f.title)} first frame" loading="lazy">` : `<span class="ph">${esc(f.title)}</span>`}</span>
+      <b>${esc(f.title)}</b><span>${esc(f.length)} · ${f.ideas} ideas</span>
+    </button>`).join('');
+};
+const refresh = () => { shown = PAGE; renderIdeas(); renderStrip(); };
+$('filters').addEventListener('submit', (e) => e.preventDefault());
+for (const id of ['f-q', 'f-niche', 'f-format', 'f-platform']) $(id).addEventListener('input', refresh);
+$('more').addEventListener('click', () => { shown += PAGE; renderIdeas(); });
+$('reel').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-format]'); if (!b) return;
+  $('f-format').value = $('f-format').value === b.dataset.format ? '' : b.dataset.format;
+  refresh();
+});
+const stripBy = (dir) => $('reel').scrollBy({left: dir * $('reel').clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+$('prev').addEventListener('click', () => stripBy(-1));
+$('next').addEventListener('click', () => stripBy(1));
+$('reel').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') stripBy(1); if (e.key === 'ArrowLeft') stripBy(-1); });
+$('ideas').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-cmd]');
+  if (c) return copy(`/reelsmith:reel make a video from idea ${c.dataset.cmd}`, 'Claude command');
+  const p = e.target.closest('[data-plan]');
+  if (p) {
+    const i = ideas.find((x) => x.id === p.dataset.plan);
+    if (sample) { plan = []; sample = false; }
+    // Hooks of one angle and format share a slug; number the second one.
+    let id = slugOf(i);
+    if (plan.some((x) => x.idea === i.id)) return toast('Already in the planner');
+    for (let n = 2; plan.some((x) => x.id === id); n++) id = `${slugOf(i)}-${n}`;
+    plan.push({id, title: i.line, status: 'idea', date: addDays(7), idea: i.id, format: i.format, slug: id, updated: today()});
+    savePlan(); renderBoard(); toast('Added to the planner');
+  }
+});
+
+// ---------------------------------------------------------------- formats
+const renderFormats = () => {
+  $('formats').innerHTML = lib.formats.map((f) => `
+    <article class="card">
+      <div class="pic">${f.poster ? `<img src="previews/${esc(f.id)}.jpg" alt="" loading="lazy">` : ''}</div>
+      <div>
+        <h3>${esc(f.title)}</h3>
+        <p>${esc(f.useWhen)}</p>
+        <div class="chips">${f.express ? '' : '<span class="chip custom">custom</span>'}<span class="chip">${esc(f.length)}</span>${f.platforms.map((p) => `<span class="chip">${esc(p)}</span>`).join('')}</div>
+        <p><code>${f.scenes.map(esc).join(' › ')}</code></p>
+        ${f.express ? `<button class="btn small" data-open="${esc(f.id)}">Sheet and recipe</button>` : ''}
+      </div>
+    </article>`).join('');
+};
+$('formats').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-open]'); if (!b) return;
+  const f = fmt(b.dataset.open);
+  let recipe = '';
+  try { recipe = JSON.stringify(await (await fetch(`api/recipes/${encodeURIComponent(f.id)}.json`)).json(), null, 2); } catch { recipe = 'Recipe not found.'; }
+  $('dlg-body').innerHTML = `
+    <div>${f.sheet ? `<img src="previews/${esc(f.id)}.sheet.jpg" alt="Contact sheet: frame 0 and every beat of the ${esc(f.title)} example">` : '<p class="sample">No contact sheet yet: run npm run previews.</p>'}</div>
+    <div>
+      <h3 style="margin:0 0 4px">${esc(f.title)}</h3>
+      <p class="sample">${esc(f.beats)}</p>
+      <p><button class="btn small primary" data-copy="new">Copy start command</button> <button class="btn small" data-copy="recipe">Copy recipe</button> <button class="btn small" data-close>Close</button></p>
+      <p class="sample">Example copy: rewrite every word and number before shipping.</p>
+      <pre><code id="recipe">${esc(recipe)}</code></pre>
+    </div>`;
+  $('dlg').dataset.id = f.id;
+  $('dlg').showModal();
+});
+$('dlg').addEventListener('click', (e) => {
+  if (e.target === $('dlg') || e.target.closest('[data-close]')) return $('dlg').close();
+  const c = e.target.closest('[data-copy]'); if (!c) return;
+  if (c.dataset.copy === 'new') copy(`bin/reel new my-video --format ${$('dlg').dataset.id}`, 'command');
+  else copy($('recipe').textContent, 'recipe');
+});
+
+// ---------------------------------------------------------------- planner
+const savePlan = () => { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch {} };
+const samplePlan = () => {
+  const pick = ['fin-1.stat-reveal.count-up', 'ai-1.ai-demo.new-drop', 'health-1.myth-vs-fact.contrarian', 'dev-3.tip-list.contrarian', 'travel-3.top-n-countdown.curiosity-gap'];
+  const found = pick.map((id) => ideas.find((i) => i.id === id)).filter(Boolean);
+  const list = found.length >= 3 ? found : ideas.filter((_, k) => k % 450 === 0).slice(0, 5);
+  return list.map((i, k) => ({id: slugOf(i), title: i.line, status: STATUSES[Math.min(k, 4)], date: addDays(2 + k * 2), idea: i.id, format: i.format, slug: slugOf(i), updated: today()}));
+};
+const loadPlan = () => {
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+  if (Array.isArray(stored) && stored.length) { plan = stored; sample = false; return; }
+  if (lib.planner.length) { plan = lib.planner.slice(); sample = false; return; }
+  plan = samplePlan(); sample = true;
+};
+const renderBoard = () => {
+  $('plan-note').textContent = sample ? 'Sample plan, so the board shows how it works. Plan an idea and it replaces the samples. Your edits stay in this browser; copy queue.json into planner/ to share them.' : `${plan.length} videos. Edits stay in this browser; copy queue.json into planner/queue.json, then run reel batch.`;
+  $('board').innerHTML = STATUSES.map((s, k) => {
+    const items = plan.filter((x) => x.status === s).sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
+    return `<section class="col" aria-label="${s}"><h3>${s[0].toUpperCase() + s.slice(1)} <span>${items.length}</span></h3>${items.map((x) => `
+      <div class="item">
+        <b>${lineHtml(x.title)}</b>
+        <div class="row"><label class="sample" for="d-${esc(x.id)}" style="margin:0">Date</label><input type="date" id="d-${esc(x.id)}" data-date="${esc(x.id)}" value="${esc(x.date || '')}"></div>
+        <div class="note"><code>${esc(x.format || '')}</code></div>
+        <div class="row" style="margin-top:6px">
+          ${k > 0 ? `<button class="btn small" data-move="${esc(x.id)}" data-dir="-1" aria-label="Move back">←</button>` : ''}
+          ${k < STATUSES.length - 1 ? `<button class="btn small" data-move="${esc(x.id)}" data-dir="1" aria-label="Move forward">→</button>` : ''}
+          <button class="btn small" data-drop="${esc(x.id)}" aria-label="Remove">Remove</button>
+        </div>
+      </div>`).join('') || '<p class="sample">Nothing here.</p>'}</section>`;
+  }).join('');
+};
+const touch = (x) => { x.updated = today(); if (sample) sample = false; savePlan(); renderBoard(); };
+$('board').addEventListener('click', (e) => {
+  const m = e.target.closest('[data-move]');
+  if (m) { const x = plan.find((y) => y.id === m.dataset.move); x.status = STATUSES[STATUSES.indexOf(x.status) + Number(m.dataset.dir)]; return touch(x); }
+  const d = e.target.closest('[data-drop]');
+  if (d) { plan = plan.filter((y) => y.id !== d.dataset.drop); savePlan(); renderBoard(); }
+});
+$('board').addEventListener('change', (e) => { const i = e.target.closest('[data-date]'); if (i) { const x = plan.find((y) => y.id === i.dataset.date); x.date = i.value; touch(x); } });
+$('copy-plan').addEventListener('click', () => copy(JSON.stringify({$schema: './planner.schema.json', items: plan}, null, 2) + '\n', 'queue.json'));
+$('reset-plan').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} loadPlan(); renderBoard(); toast('Planner reset'); });
+$('import').addEventListener('click', () => {
+  try {
+    const j = JSON.parse($('import-text').value);
+    const items = Array.isArray(j) ? j : j.items;
+    if (!Array.isArray(items) || !items.every((x) => x && typeof x.id === 'string' && typeof x.title === 'string' && STATUSES.concat('dropped').includes(x.status))) throw new Error('items need id, title and a status');
+    plan = items.filter((x) => x.status !== 'dropped'); sample = false; savePlan(); renderBoard();
+    $('import-msg').textContent = `Imported ${plan.length} videos.`;
+  } catch (err) { $('import-msg').textContent = `Not imported: ${err.message}`; }
+});
+
+// ---------------------------------------------------------------- api
+const renderApi = () => {
+  const ep = [['api/library.json', 'Formats, hooks, niches, blocks, destinations and the planner, with counts'], ['api/ideas.json', `All ${lib.counts.ideas.toLocaleString()} ideas, one per line`], ['api/recipes/<format>.json', 'The example reel.json of a format'], ['previews/<format>.jpg', 'First frame (the feed thumbnail)'], ['previews/<format>.sheet.jpg', 'Contact sheet: frame 0 and every beat']];
+  $('endpoints').innerHTML = ep.map(([p, w]) => `<tr><td><code>${esc(p)}</code></td><td>${esc(w)}</td></tr>`).join('');
+  $('dests').innerHTML = Object.entries(lib.destinations).map(([k, d]) => `<tr><td><code>${esc(k)}</code></td><td>${esc(d.aspects.join(', '))}</td><td style="white-space:nowrap">${d.maxSeconds ? `${esc(d.maxSeconds)} s` : '–'}</td></tr>`).join('');
+  $('blocks').innerHTML = lib.blocks.map((b) => `<tr><td><code>${esc(b.type)}</code></td><td>${esc(b.use)}<br><span class="sample">${b.fields.map(esc).join(', ')}</span></td></tr>`).join('');
+};
+
+// ---------------------------------------------------------------- boot
+const boot = async () => {
+  route();
+  try {
+    lib = await (await fetch('api/library.json')).json();
+    const c = lib.counts;
+    $('count').textContent = `${c.ideas.toLocaleString()} ideas · ${c.express} formats · ${c.niches} niches · ${c.hooks} hooks`;
+    $('f-niche').innerHTML += lib.niches.map((n) => `<option value="${esc(n.id)}">${esc(n.name)}</option>`).join('');
+    $('f-format').innerHTML += lib.formats.filter((f) => f.express).map((f) => `<option value="${esc(f.id)}">${esc(f.title)}</option>`).join('');
+    $('f-platform').innerHTML += [...new Set(lib.formats.flatMap((f) => f.platforms))].sort().map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    renderStrip(); renderFormats(); renderApi();
+    $('shown').textContent = 'Loading ideas…';
+    ideas = await (await fetch('api/ideas.json')).json();
+    loadPlan(); renderIdeas(); renderBoard();
+  } catch (err) {
+    $('count').textContent = 'Could not load the library. Serve this folder over http (npm run site).';
+  }
+};
+boot();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# reel: the Reelsmith express-lane CLI (see scripts/reel.ts, or run `reel help`).
+#
+# Works from a Reelsmith checkout and, installed as a Claude Code plugin,
+# from anywhere: the plugin puts bin/ on PATH. It runs the code of the
+# nearest workspace (a folder with src/reel/blocks.json, looked up from the
+# current folder, or $REELSMITH_HOME). `reel init <dir>` makes a workspace
+# from this copy. Videos, the planner and renders live in the workspace.
+set -euo pipefail
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+find_ws() {
+  local d="$1"
+  while [[ -n "$d" && "$d" != "/" ]]; do
+    [[ -f "$d/src/reel/blocks.json" ]] && { echo "$d"; return 0; }
+    d="$(dirname "$d")"
+  done
+  return 1
+}
+
+if [[ "${1:-}" == "init" ]]; then
+  dest="${2:-}"
+  [[ -n "$dest" ]] || { echo "usage: reel init <dir>" >&2; exit 1; }
+  if [[ -f "$dest/src/reel/blocks.json" ]]; then echo "already a Reelsmith workspace: $dest"; exit 0; fi
+  mkdir -p "$dest"
+  if git -C "$SELF" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    git -C "$SELF" archive HEAD | tar -x -C "$dest"
+  else
+    tar -C "$SELF" --exclude=node_modules --exclude='videos/*/*' --exclude=site/public/previews --exclude=dist -cf - . | tar -x -C "$dest"
+  fi
+  (cd "$dest" && npm ci --no-audit --no-fund --loglevel=error)
+  echo "workspace ready: $dest"
+  echo "next: cd $dest && reel ideas --niche <topic>"
+  exit 0
+fi
+
+ws="${REELSMITH_HOME:-}"
+[[ -n "$ws" ]] || ws="$(find_ws "$PWD" || true)"
+
+if [[ "${1:-}" == "hook" ]]; then
+  # PostToolUse hook: never block a session that is not using Reelsmith.
+  input="$(cat)"
+  file="$(printf '%s' "$input" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)"
+  [[ "$file" == *reel.json ]] || exit 0
+  ws="$(find_ws "$(dirname "$file")" || echo "$ws")"
+  [[ -n "$ws" && -x "$ws/node_modules/.bin/tsx" ]] || exit 0
+  # Inside a checkout the project settings already run this hook: skip the plugin's copy.
+  if [[ "${2:-}" == "--plugin" ]] && grep -q 'bin/reel[\"]* hook' "$ws/.claude/settings.json" 2>/dev/null; then exit 0; fi
+  printf '%s' "$input" | exec "$ws/node_modules/.bin/tsx" "$ws/scripts/reel.ts" hook
+fi
+
+if [[ -z "$ws" ]]; then
+  echo "error: no Reelsmith workspace here (no src/reel/blocks.json in $PWD or above)." >&2
+  echo "       make one with: reel init <dir>   (or set REELSMITH_HOME)" >&2
+  exit 1
+fi
+if [[ ! -x "$ws/node_modules/.bin/tsx" ]]; then
+  echo "installing dependencies in $ws (first run only)..." >&2
+  (cd "$ws" && npm ci --no-audit --no-fund --loglevel=error >&2)
+fi
+exec "$ws/node_modules/.bin/tsx" "$ws/scripts/reel.ts" "$@"

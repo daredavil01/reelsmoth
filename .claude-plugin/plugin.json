@@ -1,0 +1,12 @@
+{
+  "name": "reelsmith",
+  "version": "0.2.0",
+  "description": "Short videos from Claude at speed: 2,000+ ideas, 34 tested formats, 21 animated blocks. Claude writes one reel.json; scripts own timing, layout, sound, loudness and per-platform exports. One stop: plan + contact sheet, then go.",
+  "author": {"name": "Reelsmith"},
+  "repository": "https://github.com/daredavil01/reelsmoth",
+  "keywords": ["video", "remotion", "reels", "shorts", "tiktok", "content-planner", "motion-graphics"],
+  "skills": "./.claude/skills/",
+  "commands": "./.claude/commands/",
+  "agents": ["./.claude/agents/reel-reviewer.md"],
+  "hooks": "./hooks/hooks.json"
+}
